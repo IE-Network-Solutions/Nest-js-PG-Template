@@ -42,7 +42,7 @@ describe('PermissionService', () => {
   // });
 
   // describe('updatePermission', () => {
-    
+
   //   it('should update a permission', async () => {
   //     const permission = new Permission();
   //     permission.id = '0be46f14-46f5-44c6-805f-f6ab515ee61c';

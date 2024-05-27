@@ -111,7 +111,7 @@ describe('ProductsService', () => {
       raw: '',
       affected: 1,
       generatedMaps: [],
-    }
+    };
     jest
       .spyOn(repository, 'delete')
       .mockImplementation(async () => deleteResult);

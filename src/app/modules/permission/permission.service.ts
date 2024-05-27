@@ -24,7 +24,9 @@ export class PermissionService {
     return await this.permissionRepository.findOneByOrFail({ id });
   }
   async update(id: string, updatePermissionDto: UpdatePermissionDto) {
-    const doesExist = await this.permissionRepository.findOne({ where: { id } });
+    const doesExist = await this.permissionRepository.findOne({
+      where: { id },
+    });
     if (!doesExist) {
       throw new Error(`Permission with id ${id} not found.`);
     }
@@ -33,7 +35,9 @@ export class PermissionService {
   }
 
   async remove(id: string) {
-    const doesExist = await this.permissionRepository.findOne({ where: { id } });
+    const doesExist = await this.permissionRepository.findOne({
+      where: { id },
+    });
     if (!doesExist) {
       throw new Error(`Permission with id ${id} not found.`);
     }
