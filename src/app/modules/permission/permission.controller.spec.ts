@@ -1,0 +1,31 @@
+import { Test, TestingModule } from '@nestjs/testing';
+import { PermissionController } from './permission.controller';
+import { PermissionService } from './permission.service';
+import { getRepositoryToken } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Permission } from './entities/permission.entity';
+
+describe('PermissionController', () => {
+  let controller: PermissionController;
+  let service: PermissionService;
+
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [PermissionController],
+      providers: [
+        PermissionService,
+        {
+          provide: getRepositoryToken(Permission),
+          useClass: Repository,
+        },
+      ],
+    }).compile();
+
+    controller = module.get<PermissionController>(PermissionController);
+    service = module.get<PermissionService>(PermissionService);
+  });
+
+  it('should be defined', () => {
+    expect(controller).toBeDefined();
+  });
+});
