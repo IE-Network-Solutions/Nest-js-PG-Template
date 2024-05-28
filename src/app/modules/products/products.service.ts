@@ -8,7 +8,7 @@ import { Repository } from 'typeorm';
 export class ProductsService {
   constructor(
     @InjectRepository(Product) private productsRepository: Repository<Product>,
-  ) {}
+  ) { }
 
   async create(createProductDto: CreateProductDto) {
     const product = this.productsRepository.create(createProductDto);
@@ -19,15 +19,15 @@ export class ProductsService {
     return await this.productsRepository.find();
   }
 
-  async findOne(id: string) {
+  async findOne(id: string): Promise<Product> {
     try {
-      return await this.productsRepository.findOneByOrFail({ id: id });
-    } catch (error) {}
+      return await this.productsRepository.findOne({ where: { id: id } });
+    } catch (error) { }
   }
 
   async update(id: string, updateProductDto: UpdateProductDto) {
     await this.productsRepository.update({ id }, updateProductDto);
-    return this.productsRepository.findOneBy({ id });
+    return this.productsRepository.findOne({ where: { id: id } });
   }
 
   async remove(id: string) {
@@ -35,6 +35,6 @@ export class ProductsService {
     if (!doesExist) {
       throw new Error(`Product with id ${id} not found.`);
     }
-    return await this.productsRepository.softDelete({ id });
+    return await this.productsRepository.delete({ id });
   }
 }

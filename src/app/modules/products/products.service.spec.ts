@@ -17,8 +17,8 @@ describe('ProductsService', () => {
     category: 'Category A',
     pictureUrl: '',
     price: 100.0,
-    createdAt: undefined,
-    updatedAt: undefined,
+    createdAt: new Date('2022-10-22 07:11:42'),
+    updatedAt: new Date('2022-10-22 07:11:42'),
   };
 
   const createProductDto: CreateProductDto = {
@@ -58,9 +58,9 @@ describe('ProductsService', () => {
             create: jest.fn(),
             save: jest.fn(),
             find: jest.fn(),
-            findOneBy: jest.fn(),
+            findOne: jest.fn().mockResolvedValue(product),
             update: jest.fn(),
-            delete: jest.fn(),
+            delete: jest.fn().mockResolvedValue({ affected: 1 }),
           })),
         },
       ],
@@ -85,8 +85,8 @@ describe('ProductsService', () => {
     expect(await service.findAll()).toEqual([product]);
   });
 
-  it('should return the product on findOne', async () => {
-    jest.spyOn(repository, 'findOneBy').mockImplementation(async () => product);
+  it('should return product on findOne', async () => {
+    jest.spyOn(repository, 'findOne').mockImplementation(async () => product);
     expect(await service.findOne('1')).toEqual(product);
   });
 
@@ -101,11 +101,14 @@ describe('ProductsService', () => {
       .spyOn(repository, 'update')
       .mockImplementation(async () => updateResult);
     jest
-      .spyOn(repository, 'findOneBy')
+      .spyOn(repository, 'findOne')
       .mockImplementation(async () => updatedProduct);
     expect(await service.update('1', updateProductDto)).toEqual(updatedProduct);
   });
-
+  it('should throw an error when product with given ID is not found', async () => {
+    jest.spyOn(repository, 'findOne').mockResolvedValueOnce(null);
+    await expect(service.remove('8')).rejects.toThrow("Product with id 8 not found.");
+  });
   it('should return the affected on remove', async () => {
     const deleteResult: UpdateResult = {
       raw: '',
@@ -116,5 +119,8 @@ describe('ProductsService', () => {
       .spyOn(repository, 'delete')
       .mockImplementation(async () => deleteResult);
     expect(await service.remove('1')).toEqual(deleteResult);
+
   });
+
+
 });

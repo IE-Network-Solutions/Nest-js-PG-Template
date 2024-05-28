@@ -10,7 +10,7 @@ export class PermissionService {
   constructor(
     @InjectRepository(Permission)
     private readonly permissionRepository: Repository<Permission>,
-  ) { }
+  ) {}
   async create(permission: CreatePermissionDto): Promise<Permission> {
     const product = this.permissionRepository.create(permission);
     return await this.permissionRepository.save(product);
@@ -23,7 +23,10 @@ export class PermissionService {
   async findOne(id: string): Promise<Permission> {
     return await this.permissionRepository.findOneByOrFail({ id });
   }
-  async update(id: string, updatePermissionDto: UpdatePermissionDto): Promise<Permission> {
+  async update(
+    id: string,
+    updatePermissionDto: UpdatePermissionDto,
+  ): Promise<Permission> {
     const doesExist = await this.permissionRepository.findOne({
       where: { id },
     });
@@ -33,7 +36,6 @@ export class PermissionService {
     await this.permissionRepository.update({ id }, updatePermissionDto);
     return this.permissionRepository.findOneBy({ id });
   }
-  ;
   async remove(id: string): Promise<any> {
     const doesExist = await this.permissionRepository.findOne({
       where: { id },
