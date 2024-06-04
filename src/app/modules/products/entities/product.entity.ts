@@ -3,18 +3,18 @@ import { Column, Entity } from 'typeorm';
 
 @Entity()
 export class Product extends BaseModel {
-  @Column()
-  name: string;
+    @Column()
+    name: string;
 
-  @Column()
-  description: string;
+    @Column()
+    description: string;
 
-  @Column()
-  pictureUrl: string;
+    @Column()
+    pictureUrl: string;
 
-  @Column()
-  category: string;
+    @Column()
+    category: string;
 
-  @Column('decimal', { scale: 2 })
-  price: number;
+    @Column('decimal', { scale: 2 })
+    price: number;
 }

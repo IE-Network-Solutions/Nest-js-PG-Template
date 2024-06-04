@@ -1,0 +1,34 @@
+
+import { CreateProductDto } from '../dto/create-product.dto';
+import { Product } from '../entities/product.entity';
+
+export const productData = (): Product => {
+    return {
+        id: '1',
+        name: 'Product 1',
+        description: 'Description of product 1',
+        category: 'Category A',
+        pictureUrl: '',
+        price: 100.0,
+        createdAt: new Date('2022-10-22 07:11:42'),
+        updatedAt: new Date('2022-10-22 07:11:42'),
+    };
+};
+
+export const createProductData = (): CreateProductDto => {
+    return {
+        name: 'Product 1',
+        description: 'Description of product 1',
+        category: 'Category A',
+        pictureUrl: '',
+        price: 100.0,
+    };
+};
+
+export const deleteProductnData = () => {
+    return {
+        raw: '',
+        affected: 1,
+        generatedMaps: [],
+    };
+};

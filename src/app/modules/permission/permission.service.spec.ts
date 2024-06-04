@@ -5,7 +5,11 @@ import { mockDeep, MockProxy } from 'jest-mock-extended';
 import { Repository } from 'typeorm';
 import { PermissionService } from './permission.service';
 import { Permission } from './entities/permission.entity';
-import { createpermissionData, deletepermissionData, permissionData } from './tests/permission.data';
+import {
+  createpermissionData,
+  deletepermissionData,
+  permissionData,
+} from './tests/permission.data';
 import { NotFoundException } from '@nestjs/common';
 jest.mock('./permission.service');
 describe('PermissionService', () => {

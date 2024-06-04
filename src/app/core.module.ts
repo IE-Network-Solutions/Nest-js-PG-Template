@@ -1,9 +1,11 @@
 import { Global, Module } from '@nestjs/common';
-import { ProductsModule } from './modules/products/products.module';
+
 import { PermissionModule } from './modules/permission/permission.module';
+import { ProductsModule } from './modules/products/products.module';
 
 @Global()
 @Module({
-  imports: [ProductsModule, PermissionModule],
+  imports: [PermissionModule, ProductsModule],
 })
-export class CoreModule {}
+export class CoreModule { }
+

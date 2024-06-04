@@ -19,15 +19,15 @@ export class ProductsService {
     return await this.productsRepository.find();
   }
 
-  async findOne(id: string): Promise<Product> {
+  async findOne(id: string) {
     try {
-      return await this.productsRepository.findOne({ where: { id: id } });
+      return await this.productsRepository.findOneByOrFail({ id: id });
     } catch (error) { }
   }
 
   async update(id: string, updateProductDto: UpdateProductDto) {
     await this.productsRepository.update({ id }, updateProductDto);
-    return this.productsRepository.findOne({ where: { id: id } });
+    return this.productsRepository.findOneBy({ id });
   }
 
   async remove(id: string) {
@@ -35,6 +35,6 @@ export class ProductsService {
     if (!doesExist) {
       throw new Error(`Product with id ${id} not found.`);
     }
-    return await this.productsRepository.delete({ id });
+    return await this.productsRepository.softDelete({ id });
   }
 }

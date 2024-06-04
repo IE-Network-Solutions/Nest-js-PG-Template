@@ -1,11 +1,11 @@
 export class CreateProductDto {
-  name: string;
+    name: string;
 
-  description: string;
+    description: string;
 
-  pictureUrl: string;
+    pictureUrl: string;
 
-  category: string;
+    category: string;
 
-  price: number;
+    price: number;
 }
