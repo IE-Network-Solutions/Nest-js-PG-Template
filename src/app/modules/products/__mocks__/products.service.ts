@@ -1,10 +1,10 @@
 import { NotFoundException } from '@nestjs/common';
-import { productData } from '../tests/product.data';
+import { paginationResult, productData } from '../tests/product.data';
 
 
 export const ProductsService = jest.fn().mockReturnValue({
     create: jest.fn().mockResolvedValue(productData()),
-    findAll: jest.fn().mockResolvedValue([productData()]),
+    findAll: jest.fn().mockResolvedValue(paginationResult()),
     findOne: jest
         .fn()
         .mockImplementation((id) =>

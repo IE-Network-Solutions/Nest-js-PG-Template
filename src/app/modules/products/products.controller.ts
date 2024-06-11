@@ -8,6 +8,7 @@ import {
   Delete,
   UsePipes,
   UseGuards,
+  Query,
 } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
@@ -16,7 +17,8 @@ import { ValidatorPipe } from '@root/src/core/pipes/validator.pipe';
 import { createProductSchema } from '@root/src/app/modules/products/validation/product.validation';
 import { AuthGuard } from '../../../core/guards/auth.guard';
 import { ApiTags } from '@nestjs/swagger';
-
+import { IPaginationOptions, Pagination } from 'nestjs-typeorm-paginate';
+import { Product } from './entities/product.entity';
 @Controller('products')
 @ApiTags('Products')
 export class ProductsController {
@@ -29,8 +31,13 @@ export class ProductsController {
   }
 
   @Get()
-  findAll() {
-    return this.productsService.findAll();
+  //
+  async findAll(
+    @Query() options: IPaginationOptions,
+    @Query('orderBy') orderBy: string = 'id',
+    @Query('orderDirection') orderDirection: 'ASC' | 'DESC' = 'DESC'
+  ): Promise<Pagination<Product>> {
+    return this.productsService.findAll(options, orderBy, orderDirection);
   }
 
   @Get(':id')

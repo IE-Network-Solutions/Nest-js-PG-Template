@@ -1,7 +1,7 @@
 import { Test } from "@nestjs/testing";
 import { ProductsController } from "./products.controller";
 import { ProductsService } from "./products.service";
-import { productData } from "./tests/product.data";
+import { paginationResult, productData } from "./tests/product.data";
 import { Product } from "./entities/product.entity";
 
 jest.mock('./products.service');
@@ -26,17 +26,20 @@ describe('ProductsController', () => {
   describe('findAll', () => {
     describe('when findAll is called', () => {
       let products: Product[];
-
+      const options = { page: 1, limit: 10 };
       beforeEach(async () => {
-        products = await productsController.findAll();
+
+        let products = await productsController.findAll(options);
       });
 
       test('then it should call ProductsService', () => {
-        expect(productsService.findAll).toHaveBeenCalled();
+        expect(productsService.findAll).toHaveBeenCalled(
+
+        );
       });
 
-      test('then is should return a Productss', () => {
-        expect(products).toEqual([productData()]);
+      test('then is should return a Productss', async () => {
+        expect(await productsController.findAll(options)).toEqual(paginationResult());
       });
     });
   });

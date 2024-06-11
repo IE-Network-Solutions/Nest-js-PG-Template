@@ -1,4 +1,5 @@
 
+import { Pagination } from 'nestjs-typeorm-paginate';
 import { CreateProductDto } from '../dto/create-product.dto';
 import { Product } from '../entities/product.entity';
 
@@ -32,3 +33,20 @@ export const deleteProductnData = () => {
         generatedMaps: [],
     };
 };
+
+
+export const paginationResult = (): Pagination<Product> => {
+    return {
+        items: [productData()],
+        meta: {
+            totalItems: 1,
+            itemCount: 1,
+            itemsPerPage: 10,
+            totalPages: 1,
+            currentPage: 1,
+
+        }
+
+
+    }
+}
