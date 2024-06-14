@@ -4,8 +4,9 @@ import { UpdateProductDto } from './dto/update-product.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Product } from './entities/product.entity';
 import { Repository } from 'typeorm';
-import { PaginationService } from '../pagination/pagination.service';
+
 import { IPaginationOptions, Pagination } from 'nestjs-typeorm-paginate';
+import { PaginationService } from '../../../core/pagination/pagination.service';
 @Injectable()
 export class ProductsService {
   constructor(
@@ -17,20 +18,30 @@ export class ProductsService {
     const product = this.productsRepository.create(createProductDto);
     return await this.productsRepository.save(product);
   }
-
   async findAll(
     options: IPaginationOptions,
     orderBy: string = 'id',
     orderDirection: 'ASC' | 'DESC' = 'DESC'
   ): Promise<Pagination<Product>> {
-    return this.paginationService.paginate<Product>(
-      this.productsRepository,
-      'p',
+
+
+
+    const queryBuilder = this.productsRepository.createQueryBuilder('product')
+      .leftJoin('product.user', 'user')
+      .select([
+        'product',
+        'user',
+      ])
+
+
+    return this.paginationService.paginate<Product>(queryBuilder,
+
       options,
-      orderBy,
-      orderDirection
+
     );
+
   }
+
 
 
   async findOne(id: string) {

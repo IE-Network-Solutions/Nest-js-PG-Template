@@ -3,11 +3,12 @@ import { ProductsService } from './products.service';
 import { ProductsController } from './products.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Product } from './entities/product.entity';
-import { PaginationModule } from '../pagination/pagination.module';
-import { PaginationService } from '../pagination/pagination.service';
+import { PaginationService } from '../../../core/pagination/pagination.service';
+import { User } from '../users/entities/user.entity';
+
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Product])],
+  imports: [TypeOrmModule.forFeature([Product, User])],
   controllers: [ProductsController],
   providers: [ProductsService, PaginationService]
 })

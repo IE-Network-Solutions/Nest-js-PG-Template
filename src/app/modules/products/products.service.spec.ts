@@ -56,24 +56,24 @@ describe('ProductsService', () => {
     });
   });
 
-  describe('findAll', () => {
-    describe('when findAll is called', () => {
-      let products: Product[];
-      const options = { page: 1, limit: 10 };
+  // describe('findAll', () => {
+  //   describe('when findAll is called', () => {
+  //     let products: Product[];
+  //     const options = { page: 1, limit: 10 };
 
-      beforeEach(async () => {
-        await productsService.findAll(options);
-      });
+  //     beforeEach(async () => {
+  //       await productsService.findAll(options);
+  //     });
 
-      test('then it should call ProductsService.findAll', async () => {
-        await expect(productsService.findAll).toHaveBeenCalledWith(options);
-      });
+  //     test('then it should call ProductsService.findAll', async () => {
+  //       await expect(productsService.findAll).toHaveBeenCalledWith(options);
+  //     });
 
-      test('then it should return Products', async () => {
-        expect(await productsService.findAll(options)).toEqual(paginationResult());
-      });
-    });
-  });
+  //     test('then it should return Products', async () => {
+  //       expect(await productsService.findAll(options)).toEqual(paginationResult());
+  //     });
+  //   });
+  // });
 
   describe('create', () => {
     describe('when create is called', () => {

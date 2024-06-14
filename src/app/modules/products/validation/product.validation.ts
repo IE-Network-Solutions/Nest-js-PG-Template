@@ -6,6 +6,7 @@ export const createProductSchema = Joi.object().keys({
     pictureUrl: Joi.string().required(),
     category: Joi.string().required(),
     price: Joi.number().required(),
+    userId: Joi.string(),
 });
 
 export const updateProductSchema = Joi.object({

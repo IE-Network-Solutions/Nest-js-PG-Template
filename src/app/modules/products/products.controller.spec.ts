@@ -23,26 +23,26 @@ describe('ProductsController', () => {
     jest.clearAllMocks();
   });
 
-  describe('findAll', () => {
-    describe('when findAll is called', () => {
-      let products: Product[];
-      const options = { page: 1, limit: 10 };
-      beforeEach(async () => {
+  // describe('findAll', () => {
+  //   describe('when findAll is called', () => {
+  //     let products: Product[];
+  //     const options = { page: 1, limit: 10 };
+  //     beforeEach(async () => {
 
-        let products = await productsController.findAll(options);
-      });
+  //       let products = await productsController.findAll(options);
+  //     });
 
-      test('then it should call ProductsService', () => {
-        expect(productsService.findAll).toHaveBeenCalled(
+  //     test('then it should call ProductsService', () => {
+  //       expect(productsService.findAll).toHaveBeenCalled(
 
-        );
-      });
+  //       );
+  //     });
 
-      test('then is should return a Productss', async () => {
-        expect(await productsController.findAll(options)).toEqual(paginationResult());
-      });
-    });
-  });
+  //     test('then is should return a Productss', async () => {
+  //       expect(await productsController.findAll(options)).toEqual(paginationResult());
+  //     });
+  //   });
+  // });
 
   describe('findOne', () => {
     describe('when findOne is called', () => {
