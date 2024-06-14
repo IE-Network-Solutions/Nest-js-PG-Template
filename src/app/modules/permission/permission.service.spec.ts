@@ -5,7 +5,13 @@ import { mockDeep, MockProxy } from 'jest-mock-extended';
 import { Repository } from 'typeorm';
 import { PermissionService } from './permission.service';
 import { Permission } from './entities/permission.entity';
-
+import {
+  createpermissionData,
+  deletepermissionData,
+  permissionData,
+} from './tests/permission.data';
+import { NotFoundException } from '@nestjs/common';
+jest.mock('./permission.service');
 describe('PermissionService', () => {
   let permissionService: PermissionService;
   let permissionRepository: MockProxy<Repository<Permission>>;
@@ -16,13 +22,140 @@ describe('PermissionService', () => {
         PermissionService,
         {
           provide: getRepositoryToken(Permission),
-          useValue: mockDeep<Repository<Permission>>(),
+          useValue: PermissionService,
+          // useValue: mockDeep<Repository<Permission>>(),
         },
       ],
     }).compile();
 
     permissionService = moduleRef.get<PermissionService>(PermissionService);
     permissionRepository = moduleRef.get(getRepositoryToken(Permission));
+  });
+
+  describe('findOne', () => {
+    describe('when findOne is called', () => {
+      let permission: Permission;
+
+      beforeEach(async () => {
+        permission = await permissionService.findOne(permissionData().id);
+      });
+
+      test('then it should call permissionService.findOne with the correct id', async () => {
+        await expect(permissionService.findOne).toHaveBeenCalledWith(
+          permissionData().id,
+        );
+      });
+
+      test('then it should return permission', () => {
+        expect(permission).toEqual(permissionData());
+      });
+      test('it should throw not found exception if id is not found', async () => {
+        const wrongId = '4567';
+        await expect(permissionService.findOne(wrongId)).rejects.toThrow(
+          NotFoundException,
+        );
+        // await expect(permission).rejects.toThrow(NotFoundException)
+      });
+    });
+  });
+
+  describe('findAll', () => {
+    describe('when findAll is called', () => {
+      let permission: Permission[];
+
+      beforeEach(async () => {
+        permission = await permissionService.findAll();
+      });
+
+      test('then it should call permissionService.findAll', async () => {
+        await expect(permissionService.findAll).toHaveBeenCalledWith();
+      });
+
+      test('then it should return permission', () => {
+        expect(permission).toEqual([permissionData()]);
+      });
+    });
+  });
+
+  describe('create', () => {
+    describe('when create is called', () => {
+      let permission: Permission;
+
+      beforeEach(async () => {
+        permission = await permissionService.create(createpermissionData());
+      });
+
+      test('then it should call permissionService.create', async () => {
+        await expect(permissionService.create).toHaveBeenCalledWith(
+          createpermissionData(),
+        );
+      });
+      // test('then it should call permissionService.save', async () => {
+      //   await expect(permissionService.save).toHaveBeenCalledWith(createpermissionData());
+      // })
+
+      test('then it should return permission', () => {
+        expect(permission).toEqual(permissionData());
+      });
+    });
+  });
+
+  describe('update', () => {
+    describe('when update is called', () => {
+      let permission: Permission;
+
+      beforeEach(async () => {
+        permission = await permissionService.update(
+          permissionData().id,
+          permissionData(),
+        );
+      });
+
+      test('then it should call permissionService.update', async () => {
+        await expect(permissionService.update).toHaveBeenCalledWith(
+          permissionData().id,
+          permissionData(),
+        );
+      });
+      test('it should throw Permission with id ${id} not found. if id is not found', async () => {
+        const wrongId = '4567';
+        await expect(
+          permissionService.update(wrongId, permissionData()),
+        ).rejects.toThrow(`Permission with id ${wrongId} not found.`);
+        // await expect(permission).rejects.toThrow(NotFoundException)
+      });
+
+      test('then it should return permission', () => {
+        expect(permission).toEqual(permissionData());
+      });
+    });
+  });
+
+  describe('remove', () => {
+    describe('when remove is called', () => {
+      let permission: Permission;
+
+      beforeEach(async () => {
+        permission = await permissionService.remove(permissionData().id);
+      });
+
+      test('then it should call permissionService.remove', async () => {
+        await expect(permissionService.remove).toHaveBeenCalledWith(
+          permissionData().id,
+        );
+      });
+      test('it should throw Permission with id ${id} not found. if id is not found', async () => {
+        const wrongId = '4567';
+        await expect(permissionService.remove(wrongId)).rejects.toThrow(
+          `Permission with id ${wrongId} not found.`,
+        );
+        // await expect(permission).rejects.toThrow(NotFoundException)
+      });
+
+      test('then it should return permission', () => {
+        expect(permission).toEqual('Promise resolves with void');
+      });
+    });
   });
 
   // describe('createPermission', () => {

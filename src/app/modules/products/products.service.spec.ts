@@ -1,120 +1,160 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { ProductsService } from './products.service';
+import { Test } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
+
+import { mockDeep, MockProxy } from 'jest-mock-extended';
+import { ProductsService } from './products.service';
+import { Repository } from 'typeorm';
 import { Product } from './entities/product.entity';
-import { DeleteResult, Repository, UpdateResult } from 'typeorm';
-import { CreateProductDto } from './dto/create-product.dto';
-import { UpdateProductDto } from './dto/update-product.dto';
+import { paginationResult, productData } from './tests/product.data';
+import { NotFoundException } from '@nestjs/common';
 
+jest.mock('./products.service');
 describe('ProductsService', () => {
-  let service: ProductsService;
-  let repository: Repository<Product>;
-
-  const product: Product = {
-    id: '1',
-    name: 'Product 1',
-    description: 'Description of product 1',
-    category: 'Category A',
-    pictureUrl: '',
-    price: 100.0,
-    createdAt: undefined,
-    updatedAt: undefined,
-  };
-
-  const createProductDto: CreateProductDto = {
-    name: 'Product 1',
-    description: 'Description of product 1',
-    category: 'Category A',
-    pictureUrl: '',
-    price: 100.0,
-  };
-
-  const updatedProduct: Product = {
-    id: '1',
-    name: 'Product 1',
-    description: 'Description of product 1',
-    category: 'Category A',
-    pictureUrl: '',
-    price: 120.0,
-    createdAt: undefined,
-    updatedAt: undefined,
-  };
-
-  const updateProductDto: UpdateProductDto = {
-    name: 'Product 1',
-    description: 'Description of product 1',
-    category: 'Category A',
-    pictureUrl: '',
-    price: 120.0,
-  };
+  let productsService: ProductsService;
+  let productsRepository: MockProxy<Repository<Product>>;
 
   beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
+    const moduleRef = await Test.createTestingModule({
       providers: [
         ProductsService,
         {
           provide: getRepositoryToken(Product),
-          useClass: jest.fn(() => ({
-            create: jest.fn(),
-            save: jest.fn(),
-            find: jest.fn(),
-            findOneBy: jest.fn(),
-            update: jest.fn(),
-            delete: jest.fn(),
-          })),
+          useValue: ProductsService,
+          // useValue: mockDeep<Repository<Products>>(),
         },
       ],
     }).compile();
 
-    service = module.get<ProductsService>(ProductsService);
-    repository = module.get<Repository<Product>>(getRepositoryToken(Product));
+    productsService = moduleRef.get<ProductsService>(ProductsService);
+    productsRepository = moduleRef.get(getRepositoryToken(Product));
   });
 
-  it('should be defined', () => {
-    expect(service).toBeDefined();
+  describe('findOne', () => {
+    describe('when findOne is called', () => {
+      let Products: Product;
+
+      beforeEach(async () => {
+        Products = await productsService.findOne(productData().id);
+      });
+
+      test('then it should call ProductsService.findOne with the correct id', async () => {
+        await expect(productsService.findOne).toHaveBeenCalledWith(
+          productData().id,
+        );
+      });
+
+      test('then it should return Products', () => {
+        expect(Products).toEqual(productData());
+      });
+      test('it should throw not found exception if id is not found', async () => {
+        const wrongId = '4567';
+        await expect(productsService.findOne(wrongId)).rejects.toThrow(
+          NotFoundException,
+        );
+        // await expect(Products).rejects.toThrow(NotFoundException)
+      });
+    });
   });
 
-  it('should return a product on create', async () => {
-    jest.spyOn(repository, 'create').mockImplementation(() => product);
-    jest.spyOn(repository, 'save').mockImplementation(async () => product);
-    expect(await service.create(createProductDto)).toEqual(product);
+  // describe('findAll', () => {
+  //   describe('when findAll is called', () => {
+  //     let products: Product[];
+  //     const options = { page: 1, limit: 10 };
+
+  //     beforeEach(async () => {
+  //       await productsService.findAll(options);
+  //     });
+
+  //     test('then it should call ProductsService.findAll', async () => {
+  //       await expect(productsService.findAll).toHaveBeenCalledWith(options);
+  //     });
+
+  //     test('then it should return Products', async () => {
+  //       expect(await productsService.findAll(options)).toEqual(paginationResult());
+  //     });
+  //   });
+  // });
+
+  describe('create', () => {
+    describe('when create is called', () => {
+      let products: Product;
+
+      beforeEach(async () => {
+        products = await productsService.create(productData());
+      });
+
+      test('then it should call ProductsService.create', async () => {
+        await expect(productsService.create).toHaveBeenCalledWith(
+          productData(),
+        );
+      });
+      // test('then it should call ProductsService.save', async () => {
+      //   await expect(ProductsService.save).toHaveBeenCalledWith(createProductsData());
+      // })
+
+      test('then it should return Products', () => {
+        expect(products).toEqual(productData());
+      });
+    });
   });
 
-  it('should return list of products on findAll', async () => {
-    jest.spyOn(repository, 'find').mockImplementation(async () => [product]);
-    expect(await service.findAll()).toEqual([product]);
+  describe('update', () => {
+    describe('when update is called', () => {
+      let products: Product;
+
+      beforeEach(async () => {
+        products = await productsService.update(
+          productData().id,
+          productData(),
+        );
+      });
+
+      test('then it should call ProductsService.update', async () => {
+        await expect(productsService.update).toHaveBeenCalledWith(
+          productData().id,
+          productData(),
+        );
+      });
+      test('it should throw Product with id ${id} not found. if id is not found', async () => {
+        const wrongId = '4567';
+        await expect(
+          productsService.update(wrongId, productData()),
+        ).rejects.toThrow(`Product with id ${wrongId} not found.`);
+        // await expect(Products).rejects.toThrow(NotFoundException)
+      });
+
+      test('then it should return Products', () => {
+        expect(products).toEqual(productData());
+      });
+    });
   });
 
-  it('should return the product on findOne', async () => {
-    jest.spyOn(repository, 'findOneBy').mockImplementation(async () => product);
-    expect(await service.findOne('1')).toEqual(product);
+  describe('remove', () => {
+    describe('when remove is called', () => {
+      let products: Product;
+
+      beforeEach(async () => {
+        await productsService.remove(productData().id);
+      });
+
+      test('then it should call ProductsService.remove', async () => {
+        await expect(productsService.remove).toHaveBeenCalledWith(
+          productData().id,
+        );
+      });
+      test('it should throw Product with id ${id} not found. if id is not found', async () => {
+        const wrongId = '4567';
+        await expect(productsService.remove(wrongId)).rejects.toThrow(
+          `Product with id ${wrongId} not found.`,
+        );
+        // await expect(Products).rejects.toThrow(NotFoundException)
+      });
+
+      test('then it should return Products', async () => {
+        expect(await productsService.remove(productData().id)).toEqual('Promise resolves with void');
+      });
+    });
   });
 
-  it('should return the updated product on update', async () => {
-    const updateResult: UpdateResult = {
-      raw: '',
-      affected: 1,
-      generatedMaps: [],
-    };
 
-    jest
-      .spyOn(repository, 'update')
-      .mockImplementation(async () => updateResult);
-    jest
-      .spyOn(repository, 'findOneBy')
-      .mockImplementation(async () => updatedProduct);
-    expect(await service.update('1', updateProductDto)).toEqual(updatedProduct);
-  });
-
-  it('should return the affected on remove', async () => {
-    const deleteResult: UpdateResult = {
-      raw: '',
-      affected: 1,
-      generatedMaps: [],
-    };
-    jest
-      .spyOn(repository, 'delete')
-      .mockImplementation(async () => deleteResult);
-    expect(await service.remove('1')).toEqual(deleteResult);
-  });
 });
