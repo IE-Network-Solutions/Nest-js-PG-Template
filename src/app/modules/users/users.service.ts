@@ -1,12 +1,14 @@
 import { Injectable } from '@nestjs/common';
-import { CreateUserDto } from './dto/create-User.dto';
-import { UpdateUserDto } from './dto/update-User.dto';
+
 import { InjectRepository } from '@nestjs/typeorm';
-import { User } from './entities/User.entity';
+
 import { Repository } from 'typeorm';
 
 import { IPaginationOptions, Pagination } from 'nestjs-typeorm-paginate';
 import { PaginationService } from '../../../core/pagination/pagination.service';
+import { CreateUserDto } from './dto/create-user.dto';
+import { User } from './entities/user.entity';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Injectable()
 export class UsersService {
@@ -22,20 +24,17 @@ export class UsersService {
 
   async findAll(
     options: IPaginationOptions,
-    orderBy: string = 'id',
-    orderDirection: 'ASC' | 'DESC' = 'DESC'
+    orderBy = 'id',
+    orderDirection: 'ASC' | 'DESC' = 'DESC',
   ): Promise<Pagination<User>> {
-
     return this.paginationService.paginate<User>(
       this.userRepository,
       'p',
       options,
       orderBy,
-      orderDirection
+      orderDirection,
     );
   }
-
-
 
   async findOne(id: string) {
     try {

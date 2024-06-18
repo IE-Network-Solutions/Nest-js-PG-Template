@@ -1,8 +1,8 @@
-import { Test } from "@nestjs/testing";
-import { ProductsController } from "./products.controller";
-import { ProductsService } from "./products.service";
-import { paginationResult, productData } from "./tests/product.data";
-import { Product } from "./entities/product.entity";
+import { Test } from '@nestjs/testing';
+import { ProductsController } from './products.controller';
+import { ProductsService } from './products.service';
+import { paginationResult, productData } from './tests/product.data';
+import { Product } from './entities/product.entity';
 
 jest.mock('./products.service');
 
@@ -17,8 +17,7 @@ describe('ProductsController', () => {
       providers: [ProductsService],
     }).compile();
 
-    productsController =
-      moduleRef.get<ProductsController>(ProductsController);
+    productsController = moduleRef.get<ProductsController>(ProductsController);
     productsService = moduleRef.get<ProductsService>(ProductsService);
     jest.clearAllMocks();
   });
@@ -53,9 +52,7 @@ describe('ProductsController', () => {
       });
 
       test('then it should call productService', () => {
-        expect(productsService.findOne).toHaveBeenCalledWith(
-          productData().id,
-        );
+        expect(productsService.findOne).toHaveBeenCalledWith(productData().id);
       });
 
       test('then it should return Products', () => {
@@ -68,16 +65,12 @@ describe('ProductsController', () => {
     describe('when create is called', () => {
       let products: Product;
 
-
       beforeEach(async () => {
-
         products = await productsController.create(productData());
       });
 
       test('then it should call ProductsService', () => {
-        expect(productsService.create).toHaveBeenCalledWith(
-          productData(),
-        );
+        expect(productsService.create).toHaveBeenCalledWith(productData());
       });
 
       test('then it should return a product', () => {
@@ -90,9 +83,7 @@ describe('ProductsController', () => {
     describe('when update is called', () => {
       let products: Product;
 
-
       beforeEach(async () => {
-
         products = await productsController.update(
           productData().id,
           productData(),
@@ -121,13 +112,13 @@ describe('ProductsController', () => {
       });
 
       test('then it should call ProductsService', () => {
-        expect(productsService.remove).toHaveBeenCalledWith(
-          productData().id,
-        );
+        expect(productsService.remove).toHaveBeenCalledWith(productData().id);
       });
 
       test('then it should return a Products', async () => {
-        expect(await productsController.remove(productData().id)).toEqual('Promise resolves with void');
+        expect(await productsController.remove(productData().id)).toEqual(
+          'Promise resolves with void',
+        );
       });
     });
   });

@@ -31,10 +31,10 @@ describe('ProductsService', () => {
 
   describe('findOne', () => {
     describe('when findOne is called', () => {
-      let Products: Product;
+      let products: Product;
 
       beforeEach(async () => {
-        Products = await productsService.findOne(productData().id);
+        products = await productsService.findOne(productData().id);
       });
 
       test('then it should call ProductsService.findOne with the correct id', async () => {
@@ -44,7 +44,7 @@ describe('ProductsService', () => {
       });
 
       test('then it should return Products', () => {
-        expect(Products).toEqual(productData());
+        expect(products).toEqual(productData());
       });
       test('it should throw not found exception if id is not found', async () => {
         const wrongId = '4567';
@@ -151,10 +151,10 @@ describe('ProductsService', () => {
       });
 
       test('then it should return Products', async () => {
-        expect(await productsService.remove(productData().id)).toEqual('Promise resolves with void');
+        expect(await productsService.remove(productData().id)).toEqual(
+          'Promise resolves with void',
+        );
       });
     });
   });
-
-
 });

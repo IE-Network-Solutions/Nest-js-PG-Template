@@ -9,7 +9,7 @@ import { UsersService } from './users.service';
 import { userData } from './tests/user.data';
 import { Repository } from 'typeorm';
 
-jest.mock('./Users.service');
+jest.mock('./users.service');
 describe('usersService', () => {
   let usersService: UsersService;
   let usersRepository: MockProxy<Repository<User>>;
@@ -32,20 +32,18 @@ describe('usersService', () => {
 
   describe('findOne', () => {
     describe('when findOne is called', () => {
-      let Users: User;
+      let users: User;
 
       beforeEach(async () => {
-        Users = await usersService.findOne(userData().id);
+        users = await usersService.findOne(userData().id);
       });
 
       test('then it should call usersService.findOne with the correct id', async () => {
-        await expect(usersService.findOne).toHaveBeenCalledWith(
-          userData().id,
-        );
+        await expect(usersService.findOne).toHaveBeenCalledWith(userData().id);
       });
 
       test('then it should return Users', () => {
-        expect(Users).toEqual(userData());
+        expect(users).toEqual(userData());
       });
       test('it should throw not found exception if id is not found', async () => {
         const wrongId = '4567';
@@ -78,36 +76,31 @@ describe('usersService', () => {
 
   describe('create', () => {
     describe('when create is called', () => {
-      let Users: User;
+      let users: User;
 
       beforeEach(async () => {
-        Users = await usersService.create(userData());
+        users = await usersService.create(userData());
       });
 
       test('then it should call usersService.create', async () => {
-        await expect(usersService.create).toHaveBeenCalledWith(
-          userData(),
-        );
+        await expect(usersService.create).toHaveBeenCalledWith(userData());
       });
       // test('then it should call usersService.save', async () => {
       //   await expect(usersService.save).toHaveBeenCalledWith(createUsersData());
       // })
 
       test('then it should return Users', () => {
-        expect(Users).toEqual(userData());
+        expect(users).toEqual(userData());
       });
     });
   });
 
   describe('update', () => {
     describe('when update is called', () => {
-      let Users: User;
+      let users: User;
 
       beforeEach(async () => {
-        Users = await usersService.update(
-          userData().id,
-          userData(),
-        );
+        users = await usersService.update(userData().id, userData());
       });
 
       test('then it should call usersService.update', async () => {
@@ -118,30 +111,28 @@ describe('usersService', () => {
       });
       test('it should throw User with id ${id} not found. if id is not found', async () => {
         const wrongId = '4567';
-        await expect(
-          usersService.update(wrongId, userData()),
-        ).rejects.toThrow(`User with id ${wrongId} not found.`);
+        await expect(usersService.update(wrongId, userData())).rejects.toThrow(
+          `User with id ${wrongId} not found.`,
+        );
         // await expect(Users).rejects.toThrow(NotFoundException)
       });
 
       test('then it should return Users', () => {
-        expect(Users).toEqual(userData());
+        expect(users).toEqual(userData());
       });
     });
   });
 
   describe('remove', () => {
     describe('when remove is called', () => {
-      let Users: User;
+      let users: User;
 
       beforeEach(async () => {
         await usersService.remove(userData().id);
       });
 
       test('then it should call usersService.remove', async () => {
-        await expect(usersService.remove).toHaveBeenCalledWith(
-          userData().id,
-        );
+        await expect(usersService.remove).toHaveBeenCalledWith(userData().id);
       });
       test('it should throw User with id ${id} not found. if id is not found', async () => {
         const wrongId = '4567';
@@ -152,10 +143,10 @@ describe('usersService', () => {
       });
 
       test('then it should return Users', async () => {
-        expect(await usersService.remove(userData().id)).toEqual('Promise resolves with void');
+        expect(await usersService.remove(userData().id)).toEqual(
+          'Promise resolves with void',
+        );
       });
     });
   });
-
-
 });

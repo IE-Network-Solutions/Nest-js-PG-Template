@@ -13,17 +13,17 @@ import {
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
-// import { ValidatorPipe } from '@root/src/core/pipes/validator.pipe';
-import { ValidatorPipe } from '../../../../src/core/pipes/validator.pipe';
-import { createProductSchema } from '../../../../src/app/modules/products/validation/product.validation';
+import { ValidatorPipe } from '@root/src/core/pipes/validator.pipe';
+
 import { AuthGuard } from '../../../core/guards/auth.guard';
 import { ApiTags } from '@nestjs/swagger';
 import { IPaginationOptions, Pagination } from 'nestjs-typeorm-paginate';
 import { Product } from './entities/product.entity';
+import { createProductSchema } from './validation/product.validation';
 @Controller('products')
 @ApiTags('Products')
 export class ProductsController {
-  constructor(private readonly productsService: ProductsService) { }
+  constructor(private readonly productsService: ProductsService) {}
 
   @Post()
   @UsePipes(new ValidatorPipe<CreateProductDto>(createProductSchema))
@@ -32,15 +32,13 @@ export class ProductsController {
   }
 
   @Get()
-
   async findAll(
     @Query() options: IPaginationOptions,
-    @Query('orderBy') orderBy: string = 'id',
-    @Query('orderDirection') orderDirection: 'ASC' | 'DESC' = 'DESC'
+    @Query('orderBy') orderBy = 'id',
+    @Query('orderDirection') orderDirection: 'ASC' | 'DESC' = 'DESC',
   ): Promise<Pagination<Product>> {
     return this.productsService.findAll(options, orderBy, orderDirection);
   }
-
 
   @Get(':id')
   @UseGuards(AuthGuard)

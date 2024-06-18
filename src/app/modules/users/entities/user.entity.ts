@@ -5,12 +5,12 @@ import { Product } from '../../products/entities/product.entity';
 
 @Entity()
 export class User extends BaseModel {
-    @Column({ length: 500, type: "varchar" })
-    name: string;
+  @Column({ length: 500, type: 'varchar' })
+  name: string;
 
-    @Column({ length: 50, type: "varchar" })
-    email: string;
+  @Column({ length: 50, type: 'varchar' })
+  email: string;
 
-    @OneToMany(() => Product, product => product.user)
-    products: Product[];
+  @OneToMany(() => Product, (product) => product.user)
+  products: Product[];
 }

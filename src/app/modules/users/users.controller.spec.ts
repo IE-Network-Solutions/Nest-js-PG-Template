@@ -1,8 +1,8 @@
-import { Test } from "@nestjs/testing";
-import { UsersController } from "./users.controller";
-import { UsersService } from "./users.service";
-import { userData } from "./tests/user.data";
-import { User } from "./entities/user.entity";
+import { Test } from '@nestjs/testing';
+import { UsersController } from './users.controller';
+import { UsersService } from './users.service';
+import { userData } from './tests/user.data';
+import { User } from './entities/user.entity';
 
 jest.mock('./users.service');
 
@@ -17,8 +17,7 @@ describe('UsersController', () => {
       providers: [UsersService],
     }).compile();
 
-    usersController =
-      moduleRef.get<UsersController>(UsersController);
+    usersController = moduleRef.get<UsersController>(UsersController);
     usersService = moduleRef.get<UsersService>(UsersService);
     jest.clearAllMocks();
   });
@@ -53,9 +52,7 @@ describe('UsersController', () => {
       });
 
       test('then it should call userservice', () => {
-        expect(usersService.findOne).toHaveBeenCalledWith(
-          userData().id,
-        );
+        expect(usersService.findOne).toHaveBeenCalledWith(userData().id);
       });
 
       test('then it should return users', () => {
@@ -68,16 +65,12 @@ describe('UsersController', () => {
     describe('when create is called', () => {
       let users: User;
 
-
       beforeEach(async () => {
-
         users = await usersController.create(userData());
       });
 
       test('then it should call UsersService', () => {
-        expect(usersService.create).toHaveBeenCalledWith(
-          userData(),
-        );
+        expect(usersService.create).toHaveBeenCalledWith(userData());
       });
 
       test('then it should return a product', () => {
@@ -90,13 +83,8 @@ describe('UsersController', () => {
     describe('when update is called', () => {
       let users: User;
 
-
       beforeEach(async () => {
-
-        users = await usersController.update(
-          userData().id,
-          userData(),
-        );
+        users = await usersController.update(userData().id, userData());
       });
 
       test('then it should call UsersService', () => {
@@ -121,13 +109,13 @@ describe('UsersController', () => {
       });
 
       test('then it should call UsersService', () => {
-        expect(usersService.remove).toHaveBeenCalledWith(
-          userData().id,
-        );
+        expect(usersService.remove).toHaveBeenCalledWith(userData().id);
       });
 
       test('then it should return a users', async () => {
-        expect(await usersController.remove(userData().id)).toEqual('Promise resolves with void');
+        expect(await usersController.remove(userData().id)).toEqual(
+          'Promise resolves with void',
+        );
       });
     });
   });

@@ -8,8 +8,6 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { SharedModule } from '../core/shared.module';
 import { CoreModule } from './core.module';
 import { AppConfigModule } from '../config/app.config.module';
-import dataSource, { dataSourceOptions } from "../../data-source";
-
 
 /** This is a TypeScript module that imports various modules and sets up a TypeORM connection using
 configuration values obtained from a ConfigService. */
@@ -37,7 +35,7 @@ configuration values obtained from a ConfigService. */
       inject: [ConfigService],
     }),
     // TypeOrmModule.forRootAsync(dataSource),
-    HealthModule
+    HealthModule,
   ],
 })
-export class AppModule { }
+export class AppModule {}
