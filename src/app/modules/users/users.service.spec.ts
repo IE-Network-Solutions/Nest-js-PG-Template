@@ -9,7 +9,7 @@ import { UsersService } from './users.service';
 import { userData } from './tests/user.data';
 import { Repository } from 'typeorm';
 
-jest.mock('./Users.service');
+jest.mock('./users.service');
 describe('usersService', () => {
   let usersService: UsersService;
   let usersRepository: MockProxy<Repository<User>>;
