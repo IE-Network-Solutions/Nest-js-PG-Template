@@ -32,10 +32,10 @@ describe('usersService', () => {
 
   describe('findOne', () => {
     describe('when findOne is called', () => {
-      let Users: User;
+      let users: User;
 
       beforeEach(async () => {
-        Users = await usersService.findOne(userData().id);
+        users = await usersService.findOne(userData().id);
       });
 
       test('then it should call usersService.findOne with the correct id', async () => {
@@ -43,7 +43,7 @@ describe('usersService', () => {
       });
 
       test('then it should return Users', () => {
-        expect(Users).toEqual(userData());
+        expect(users).toEqual(userData());
       });
       test('it should throw not found exception if id is not found', async () => {
         const wrongId = '4567';
@@ -76,10 +76,10 @@ describe('usersService', () => {
 
   describe('create', () => {
     describe('when create is called', () => {
-      let Users: User;
+      let users: User;
 
       beforeEach(async () => {
-        Users = await usersService.create(userData());
+        users = await usersService.create(userData());
       });
 
       test('then it should call usersService.create', async () => {
@@ -90,17 +90,17 @@ describe('usersService', () => {
       // })
 
       test('then it should return Users', () => {
-        expect(Users).toEqual(userData());
+        expect(users).toEqual(userData());
       });
     });
   });
 
   describe('update', () => {
     describe('when update is called', () => {
-      let Users: User;
+      let users: User;
 
       beforeEach(async () => {
-        Users = await usersService.update(userData().id, userData());
+        users = await usersService.update(userData().id, userData());
       });
 
       test('then it should call usersService.update', async () => {
@@ -118,14 +118,14 @@ describe('usersService', () => {
       });
 
       test('then it should return Users', () => {
-        expect(Users).toEqual(userData());
+        expect(users).toEqual(userData());
       });
     });
   });
 
   describe('remove', () => {
     describe('when remove is called', () => {
-      let Users: User;
+      let users: User;
 
       beforeEach(async () => {
         await usersService.remove(userData().id);
