@@ -1,19 +1,21 @@
 import { Injectable } from '@nestjs/common';
-import { CreateUserDto } from './dto/create-User.dto';
-import { UpdateUserDto } from './dto/update-User.dto';
+
 import { InjectRepository } from '@nestjs/typeorm';
-import { User } from './entities/User.entity';
+
 import { Repository } from 'typeorm';
 
 import { IPaginationOptions, Pagination } from 'nestjs-typeorm-paginate';
 import { PaginationService } from '../../../core/pagination/pagination.service';
+import { CreateUserDto } from './dto/create-user.dto';
+import { User } from './entities/user.entity';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Injectable()
 export class UsersService {
   constructor(
     @InjectRepository(User) private userRepository: Repository<User>,
     private readonly paginationService: PaginationService,
-  ) {}
+  ) { }
 
   async create(createUserDto: CreateUserDto) {
     const user = this.userRepository.create(createUserDto);
@@ -37,7 +39,7 @@ export class UsersService {
   async findOne(id: string) {
     try {
       return await this.userRepository.findOneByOrFail({ id: id });
-    } catch (error) {}
+    } catch (error) { }
   }
 
   async update(id: string, updateUserDto: UpdateUserDto) {
