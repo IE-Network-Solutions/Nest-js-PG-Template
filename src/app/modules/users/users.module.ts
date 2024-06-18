@@ -10,6 +10,5 @@ import { Product } from '../products/entities/product.entity';
   imports: [TypeOrmModule.forFeature([User, Product])],
   controllers: [UsersController],
   providers: [UsersService, PaginationService],
-
 })
-export class UsersModule { }
+export class UsersModule {}

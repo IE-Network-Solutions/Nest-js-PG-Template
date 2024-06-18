@@ -1,27 +1,16 @@
-
 import {
-    IsBoolean,
-    IsDate,
-    IsEmail,
-    IsInt,
-    IsOptional,
-    IsString,
+  IsBoolean,
+  IsDate,
+  IsEmail,
+  IsInt,
+  IsOptional,
+  IsString,
 } from 'class-validator';
 
 export class CreateUserDto {
+  @IsString()
+  name: string;
 
-
-
-    @IsString()
-    name: string;
-
-    @IsEmail()
-    email: string;
-
-
-
-
-
-
-
+  @IsEmail()
+  email: string;
 }

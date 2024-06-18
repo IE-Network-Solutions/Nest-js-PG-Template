@@ -12,7 +12,7 @@ export class ProductsService {
   constructor(
     @InjectRepository(Product) private productsRepository: Repository<Product>,
     private readonly paginationService: PaginationService,
-  ) { }
+  ) {}
 
   async create(createProductDto: CreateProductDto) {
     const product = this.productsRepository.create(createProductDto);
@@ -20,34 +20,25 @@ export class ProductsService {
   }
   async findAll(
     options: IPaginationOptions,
-    orderBy: string = 'id',
-    orderDirection: 'ASC' | 'DESC' = 'DESC'
+    orderBy = 'id',
+    orderDirection: 'ASC' | 'DESC' = 'DESC',
   ): Promise<Pagination<Product>> {
-
-
-
-    const queryBuilder = this.productsRepository.createQueryBuilder('product')
+    const queryBuilder = this.productsRepository
+      .createQueryBuilder('product')
       .leftJoin('product.user', 'user')
-      .select([
-        'product',
-        'user',
-      ])
+      .select(['product', 'user']);
 
-
-    return this.paginationService.paginate<Product>(queryBuilder,
+    return this.paginationService.paginate<Product>(
+      queryBuilder,
 
       options,
-
     );
-
   }
-
-
 
   async findOne(id: string) {
     try {
       return await this.productsRepository.findOneByOrFail({ id: id });
-    } catch (error) { }
+    } catch (error) {}
   }
 
   async update(id: string, updateProductDto: UpdateProductDto) {

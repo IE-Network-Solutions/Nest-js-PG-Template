@@ -1,4 +1,3 @@
-
 // import { BaseModel } from 'src/database/base.entity';
 import { Entity, Column } from 'typeorm';
 import { BaseModel } from '../../../../database/base.model';

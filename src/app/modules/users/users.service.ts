@@ -13,7 +13,7 @@ export class UsersService {
   constructor(
     @InjectRepository(User) private userRepository: Repository<User>,
     private readonly paginationService: PaginationService,
-  ) { }
+  ) {}
 
   async create(createUserDto: CreateUserDto) {
     const user = this.userRepository.create(createUserDto);
@@ -22,25 +22,22 @@ export class UsersService {
 
   async findAll(
     options: IPaginationOptions,
-    orderBy: string = 'id',
-    orderDirection: 'ASC' | 'DESC' = 'DESC'
+    orderBy = 'id',
+    orderDirection: 'ASC' | 'DESC' = 'DESC',
   ): Promise<Pagination<User>> {
-
     return this.paginationService.paginate<User>(
       this.userRepository,
       'p',
       options,
       orderBy,
-      orderDirection
+      orderDirection,
     );
   }
-
-
 
   async findOne(id: string) {
     try {
       return await this.userRepository.findOneByOrFail({ id: id });
-    } catch (error) { }
+    } catch (error) {}
   }
 
   async update(id: string, updateUserDto: UpdateUserDto) {

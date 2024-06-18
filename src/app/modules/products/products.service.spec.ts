@@ -151,10 +151,10 @@ describe('ProductsService', () => {
       });
 
       test('then it should return Products', async () => {
-        expect(await productsService.remove(productData().id)).toEqual('Promise resolves with void');
+        expect(await productsService.remove(productData().id)).toEqual(
+          'Promise resolves with void',
+        );
       });
     });
   });
-
-
 });

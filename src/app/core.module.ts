@@ -7,5 +7,4 @@ import { ProductsModule } from './modules/products/products.module';
 @Module({
   imports: [PermissionModule, ProductsModule],
 })
-export class CoreModule { }
-
+export class CoreModule {}

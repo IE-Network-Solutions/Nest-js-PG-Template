@@ -9,7 +9,7 @@ import {
 
 @Entity()
 export class BaseModel {
-  @PrimaryGeneratedColumn("uuid")
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @CreateDateColumn()
