@@ -3,7 +3,6 @@ import {
   DeleteDateColumn,
   Entity,
   UpdateDateColumn,
-  PrimaryColumn,
   PrimaryGeneratedColumn,
 } from 'typeorm';
 
