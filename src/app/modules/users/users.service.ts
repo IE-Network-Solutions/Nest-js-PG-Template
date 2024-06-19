@@ -15,7 +15,7 @@ export class UsersService {
   constructor(
     @InjectRepository(User) private userRepository: Repository<User>,
     private readonly paginationService: PaginationService,
-  ) { }
+  ) {}
 
   async create(createUserDto: CreateUserDto) {
     const user = this.userRepository.create(createUserDto);
@@ -39,7 +39,7 @@ export class UsersService {
   async findOne(id: string) {
     try {
       return await this.userRepository.findOneByOrFail({ id: id });
-    } catch (error) { }
+    } catch (error) {}
   }
 
   async update(id: string, updateUserDto: UpdateUserDto) {

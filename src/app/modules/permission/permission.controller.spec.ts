@@ -1,10 +1,8 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { Test } from '@nestjs/testing';
 import { PermissionController } from './permission.controller';
 import { PermissionService } from './permission.service';
-import { getRepositoryToken } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
 import { Permission } from './entities/permission.entity';
-import { CreatePermissionDto } from './dto/create-permission.dto';
+// import { CreatePermissionDto } from './dto/create-permission.dto';
 import { createpermissionData, permissionData } from './tests/permission.data';
 import { UpdatePermissionDto } from './dto/update-permission.dto';
 jest.mock('./permission.service');
@@ -67,13 +65,13 @@ describe('PermissionController', () => {
   describe('create', () => {
     describe('when create is called', () => {
       let permission: Permission;
-      let createPermissionDto: CreatePermissionDto;
+      // let createPermissionDto: CreatePermissionDto;
 
       beforeEach(async () => {
-        createPermissionDto = {
-          name: permissionData().name,
-          slug: permissionData().slug,
-        };
+        // createPermissionDto = {
+        //   name: permissionData().name,
+        //   slug: permissionData().slug,
+        // };
         permission = await permissionController.create(createpermissionData());
       });
 

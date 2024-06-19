@@ -1,6 +1,5 @@
 import { NotFoundException } from '@nestjs/common';
-import { deletepermissionData, permissionData } from '../tests/permission.data';
-import { remove } from 'winston';
+import { permissionData } from '../tests/permission.data';
 
 export const PermissionService = jest.fn().mockReturnValue({
   create: jest.fn().mockResolvedValue(permissionData()),

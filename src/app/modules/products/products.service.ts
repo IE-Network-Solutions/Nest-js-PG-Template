@@ -18,11 +18,7 @@ export class ProductsService {
     const product = this.productsRepository.create(createProductDto);
     return await this.productsRepository.save(product);
   }
-  async findAll(
-    options: IPaginationOptions,
-    orderBy = 'id',
-    orderDirection: 'ASC' | 'DESC' = 'DESC',
-  ): Promise<Pagination<Product>> {
+  async findAll(options: IPaginationOptions): Promise<Pagination<Product>> {
     const queryBuilder = this.productsRepository
       .createQueryBuilder('product')
       .leftJoin('product.user', 'user')

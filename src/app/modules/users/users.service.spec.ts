@@ -1,18 +1,18 @@
 import { Test } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 
-import { mockDeep, MockProxy } from 'jest-mock-extended';
+// import { MockProxy } from 'jest-mock-extended';
 
 import { NotFoundException } from '@nestjs/common';
 import { User } from './entities/user.entity';
 import { UsersService } from './users.service';
 import { userData } from './tests/user.data';
-import { Repository } from 'typeorm';
+// import { Repository } from 'typeorm';
 
 jest.mock('./users.service');
 describe('usersService', () => {
   let usersService: UsersService;
-  let usersRepository: MockProxy<Repository<User>>;
+  //let usersRepository: MockProxy<Repository<User>>;
 
   beforeEach(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -27,7 +27,7 @@ describe('usersService', () => {
     }).compile();
 
     usersService = moduleRef.get<UsersService>(UsersService);
-    usersRepository = moduleRef.get(getRepositoryToken(User));
+    //  usersRepository = moduleRef.get(getRepositoryToken(User));
   });
 
   describe('findOne', () => {
@@ -125,7 +125,7 @@ describe('usersService', () => {
 
   describe('remove', () => {
     describe('when remove is called', () => {
-      let users: User;
+      // let users: User;
 
       beforeEach(async () => {
         await usersService.remove(userData().id);

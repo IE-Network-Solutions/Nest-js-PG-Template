@@ -1,20 +1,16 @@
 import { Test } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 
-import { mockDeep, MockProxy } from 'jest-mock-extended';
-import { Repository } from 'typeorm';
+//import { MockProxy } from 'jest-mock-extended';
+// import { Repository } from 'typeorm';
 import { PermissionService } from './permission.service';
 import { Permission } from './entities/permission.entity';
-import {
-  createpermissionData,
-  deletepermissionData,
-  permissionData,
-} from './tests/permission.data';
+import { createpermissionData, permissionData } from './tests/permission.data';
 import { NotFoundException } from '@nestjs/common';
 jest.mock('./permission.service');
 describe('PermissionService', () => {
   let permissionService: PermissionService;
-  let permissionRepository: MockProxy<Repository<Permission>>;
+  // let permissionRepository: MockProxy<Repository<Permission>>;
 
   beforeEach(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -29,7 +25,7 @@ describe('PermissionService', () => {
     }).compile();
 
     permissionService = moduleRef.get<PermissionService>(PermissionService);
-    permissionRepository = moduleRef.get(getRepositoryToken(Permission));
+    // permissionRepository = moduleRef.get(getRepositoryToken(Permission));
   });
 
   describe('findOne', () => {

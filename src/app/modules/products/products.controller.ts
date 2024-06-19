@@ -34,10 +34,8 @@ export class ProductsController {
   @Get()
   async findAll(
     @Query() options: IPaginationOptions,
-    @Query('orderBy') orderBy = 'id',
-    @Query('orderDirection') orderDirection: 'ASC' | 'DESC' = 'DESC',
   ): Promise<Pagination<Product>> {
-    return this.productsService.findAll(options, orderBy, orderDirection);
+    return this.productsService.findAll(options);
   }
 
   @Get(':id')

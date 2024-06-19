@@ -1,17 +1,17 @@
 import { Test } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 
-import { mockDeep, MockProxy } from 'jest-mock-extended';
+//import { MockProxy } from 'jest-mock-extended';
 import { ProductsService } from './products.service';
-import { Repository } from 'typeorm';
+//import { Repository } from 'typeorm';
 import { Product } from './entities/product.entity';
-import { paginationResult, productData } from './tests/product.data';
+import { productData } from './tests/product.data';
 import { NotFoundException } from '@nestjs/common';
 
 jest.mock('./products.service');
 describe('ProductsService', () => {
   let productsService: ProductsService;
-  let productsRepository: MockProxy<Repository<Product>>;
+  // let productsRepository: MockProxy<Repository<Product>>;
 
   beforeEach(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -26,7 +26,7 @@ describe('ProductsService', () => {
     }).compile();
 
     productsService = moduleRef.get<ProductsService>(ProductsService);
-    productsRepository = moduleRef.get(getRepositoryToken(Product));
+    //  productsRepository = moduleRef.get(getRepositoryToken(Product));
   });
 
   describe('findOne', () => {
@@ -131,7 +131,7 @@ describe('ProductsService', () => {
 
   describe('remove', () => {
     describe('when remove is called', () => {
-      let products: Product;
+      //let products: Product;
 
       beforeEach(async () => {
         await productsService.remove(productData().id);
