@@ -1,7 +1,7 @@
 import { Test } from '@nestjs/testing';
 import { ProductsController } from './products.controller';
 import { ProductsService } from './products.service';
-import { paginationResult, productData } from './tests/product.data';
+import { productData } from './tests/product.data';
 import { Product } from './entities/product.entity';
 
 jest.mock('./products.service');

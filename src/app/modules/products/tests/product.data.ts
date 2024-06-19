@@ -1,7 +1,5 @@
 import { Pagination } from 'nestjs-typeorm-paginate';
 import { CreateProductDto } from '../dto/create-product.dto';
-import { Product } from '../entities/product.entity';
-import { userData } from '../../users/tests/user.data';
 
 export const productData = () => {
   //let data = userData()
