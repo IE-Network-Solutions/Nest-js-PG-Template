@@ -22,7 +22,7 @@ import { Product } from './entities/product.entity';
 import { createProductSchema } from './validation/product.validation';
 @Controller('products')
 @ApiTags('Products')
-export class productsController {
+export class productscontroller {
   constructor(private readonly productsService: ProductsService) { }
 
   @Post()
