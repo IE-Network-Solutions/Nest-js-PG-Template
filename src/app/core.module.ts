@@ -8,4 +8,4 @@ import { UsersModule } from './modules/users/users.module';
 @Module({
   imports: [PermissionModule, ProductsModule, UsersModule],
 })
-export class CoreModule { }
+export class CoreModule {}
