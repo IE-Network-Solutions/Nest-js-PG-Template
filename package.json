@@ -20,7 +20,7 @@
     "test:e2e": "NODE_ENV=test jest --config ./test/jest-e2e.json",
     "docs": "compodoc -p compodoc.tsconfig.json -s",
     "typeorm": " npm run build && npx typeorm -d dist/database/migration-data-source.js",
-    "migration:generate": "npm run typeorm -- migration:generate ./src/app/migrations/pepmigration ",
+    "migration:generate": "npm run typeorm -- migration:generate ./src/app/migrations/pepMigration ",
     "migration:run": "npm run build && npx typeorm migration:run -d dist/database/migration-data-source.js",
     "migration:revert": "npm run typeorm -- migration:revert",
     "migration:generate-run": "npm run migration:generate && npm run migration:run"

@@ -1,7 +1,7 @@
 // src/db/data-source.ts
 import { config } from 'dotenv';
 import { DataSource, DataSourceOptions } from 'typeorm';
-import path = require('path')
+import path = require('path');
 
 config();
 export const dataSourceOptions: DataSourceOptions = {
@@ -16,7 +16,6 @@ export const dataSourceOptions: DataSourceOptions = {
     migrations: ['dist/app/migrations/*{.ts,.js}'],
     migrationsRun: true,
 
-
 };
 const dataSource = new DataSource(dataSourceOptions);
-export default dataSource
+export default dataSource;
