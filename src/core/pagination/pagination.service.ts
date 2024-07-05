@@ -8,6 +8,10 @@ import {
 
 @Injectable()
 export class PaginationService {
+  // Default values for pagination
+  private readonly defaultLimit = Number.MAX_SAFE_INTEGER; // Or use a specific high number
+  private readonly defaultPage = 1;
+
   // Overload signatures
   async paginate<Entity>(
     repository: Repository<Entity>,
@@ -27,20 +31,33 @@ export class PaginationService {
     repositoryOrQueryBuilder: Repository<Entity> | SelectQueryBuilder<Entity>,
     aliasOrOptions: string | IPaginationOptions,
     options?: IPaginationOptions,
-    orderBy = 'id',
+    orderBy = 'createdAt',
     orderDirection: 'ASC' | 'DESC' = 'DESC',
   ): Promise<Pagination<Entity>> {
     if (repositoryOrQueryBuilder instanceof Repository) {
       const alias = aliasOrOptions as string;
-      const opts = options as IPaginationOptions;
+      const opts = this.applyDefaultPaginationOptions(
+        options as IPaginationOptions,
+      );
       const qb: SelectQueryBuilder<Entity> =
         repositoryOrQueryBuilder.createQueryBuilder(alias);
       qb.orderBy(`${alias}.${orderBy}`, orderDirection);
       return paginate<Entity>(qb, opts);
     } else {
       const qb = repositoryOrQueryBuilder as SelectQueryBuilder<Entity>;
-      const opts = aliasOrOptions as IPaginationOptions;
+      const opts = this.applyDefaultPaginationOptions(
+        aliasOrOptions as IPaginationOptions,
+      );
       return paginate<Entity>(qb, opts);
     }
+  }
+
+  private applyDefaultPaginationOptions(
+    options: IPaginationOptions,
+  ): IPaginationOptions {
+    return {
+      limit: options?.limit ?? this.defaultLimit,
+      page: options?.page ?? this.defaultPage,
+    };
   }
 }
