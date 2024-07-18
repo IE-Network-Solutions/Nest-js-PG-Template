@@ -34,7 +34,7 @@ configuration values obtained from a ConfigService. */
       }),
       inject: [ConfigService],
     }),
-
+    // TypeOrmModule.forRootAsync(dataSource),
     HealthModule,
   ],
 })

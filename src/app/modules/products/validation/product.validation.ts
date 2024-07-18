@@ -11,7 +11,6 @@ export const createProductSchema = Joi.object().keys({
 
 export const updateProductSchema = Joi.object({
   name: Joi.string(),
-
   description: Joi.string(),
   pictureUrl: Joi.string(),
   category: Joi.string(),

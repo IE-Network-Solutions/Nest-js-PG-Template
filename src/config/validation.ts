@@ -7,7 +7,6 @@ schema includes validation rules for various environment variables such as `NODE
 `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD`. This schema can be used to validate the
 environment variables before the application starts running to ensure that they meet the expected
 requirements. */
-
 export const validationSchema = Joi.object({
   NODE_ENV: Joi.string().valid('development', 'production', 'test'),
   APP_NAME: Joi.string().required(),
