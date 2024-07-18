@@ -11,6 +11,7 @@ export const configuration = () => ({
     version: process.env.APP_VERSION,
     isProduction: Boolean(process.env.APP_IS_PRODUCTION),
   },
+
   db: {
     host: process.env.DB_HOST,
     port: parseInt(process.env.DB_PORT, 10) || 5432,

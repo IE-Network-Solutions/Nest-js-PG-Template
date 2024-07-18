@@ -1,7 +1,7 @@
 import { CreatePermissionDto } from '../dto/create-permission.dto';
 import { Permission } from '../entities/permission.entity';
 
-export const permissionData = (): Permission => {
+export const permissionData = () => {
   return {
     id: '1',
     name: 'create product',

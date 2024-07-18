@@ -3,7 +3,7 @@ import { productData } from '../../products/tests/product.data';
 import { Client } from '../entities/client.entity';
 import { CreateClientDto } from '../dto/create-client.dto';
 
-export const clientData = (): Client => {
+export const clientData = () => {
   //  let data = productData()
 
   return {
