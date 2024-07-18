@@ -23,7 +23,7 @@ import { createProductSchema } from './validation/product.validation';
 @Controller('products')
 @ApiTags('Products')
 export class ProductsController {
-  constructor(private readonly productsService: ProductsService) { }
+  constructor(private readonly productsService: ProductsService) {}
 
   @Post()
   @UsePipes(new ValidatorPipe<CreateProductDto>(createProductSchema))

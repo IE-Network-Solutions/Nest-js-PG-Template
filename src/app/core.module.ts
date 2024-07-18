@@ -8,6 +8,12 @@ import { TasksModule } from './modules/tasks/tasks.module';
 
 @Global()
 @Module({
-  imports: [PermissionModule, ProductsModule, UsersModule, ClientsModule, TasksModule],
+  imports: [
+    PermissionModule,
+    ProductsModule,
+    UsersModule,
+    ClientsModule,
+    TasksModule,
+  ],
 })
-export class CoreModule { }
+export class CoreModule {}

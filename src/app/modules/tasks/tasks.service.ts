@@ -7,16 +7,11 @@ import { Repository, TreeRepository } from 'typeorm';
 
 @Injectable()
 export class TasksService {
-  constructor(
-    @InjectRepository(Task) private taskRepo: TreeRepository<Task>,
-
-  ) { }
+  constructor(@InjectRepository(Task) private taskRepo: TreeRepository<Task>) {}
   async create(createTaskDto: CreateTaskDto, parentTask?: Task, depth = 0) {
-
-
     const newTask = new Task();
     newTask.name = createTaskDto.name;
-    newTask.depth = depth
+    newTask.depth = depth;
     if (parentTask) {
       newTask.parent = parentTask;
     }
@@ -34,19 +29,19 @@ export class TasksService {
   }
 
   async findOne(id: string) {
-    const task = await this.taskRepo.findOne({ where: { id: id } })
+    const task = await this.taskRepo.findOne({ where: { id: id } });
 
     if (!task) {
-
       throw new NotFoundException(`Task with ID ${id} not found`);
-
     }
     return this.taskRepo.findDescendantsTree(task, { depth: 1 });
     //  return this.taskRepo.findAncestorsTree(task);
   }
 
   async update(updateTaskDto: UpdateTaskDto, parentCategory?: Task, depth = 0) {
-    const existingCategory = await this.taskRepo.findOne({ where: { id: updateTaskDto.id } });
+    const existingCategory = await this.taskRepo.findOne({
+      where: { id: updateTaskDto.id },
+    });
     if (!existingCategory) {
       throw new NotFoundException(`task with ID ${updateTaskDto.id} not found`);
     }
@@ -70,7 +65,6 @@ export class TasksService {
       throw new NotFoundException(`task with ID ${id} not found`);
     }
     return await this.taskRepo.softDelete(task.id);
-
   }
 
   async saveTaskTrees(dataArray: any[]): Promise<void> {
@@ -78,6 +72,4 @@ export class TasksService {
       await this.create(data);
     }
   }
-
-
 }

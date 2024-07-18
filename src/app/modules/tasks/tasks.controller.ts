@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { TasksService } from './tasks.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
@@ -7,11 +15,10 @@ import { ApiTags } from '@nestjs/swagger';
 @Controller('tasks')
 @ApiTags('tasks')
 export class TasksController {
-  constructor(private readonly tasksService: TasksService) { }
+  constructor(private readonly tasksService: TasksService) {}
 
   @Post()
   create(@Body() createTaskDto: any) {
-    console.log(createTaskDto)
     return this.tasksService.saveTaskTrees(createTaskDto);
   }
 
@@ -22,7 +29,6 @@ export class TasksController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    console.log(id, "ii")
     return this.tasksService.findOne(id);
   }
 

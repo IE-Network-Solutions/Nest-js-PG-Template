@@ -5,7 +5,6 @@ import { productData } from './tests/product.data';
 import { Product } from './entities/product.entity';
 import { ProductsController } from './products.controller';
 
-
 jest.mock('./products.service');
 
 describe('ProductsController', () => {

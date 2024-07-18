@@ -13,7 +13,6 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.use(bodyParser.json({ limit: '50mb' }));
   app.use(bodyParser.urlencoded({ limit: '50mb', extended: true }));
-  console.log('Body parser limits set to 50mb');
 
   const configService = app.get(ConfigService);
   app.setGlobalPrefix('api/v1');
