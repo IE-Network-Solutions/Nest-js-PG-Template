@@ -7,9 +7,23 @@ import { Product } from '../../products/entities/product.entity';
 export class User extends BaseModel {
   @Column({ length: 500, type: 'varchar' })
   name: string;
-
+  @Column({ length: 500, type: 'varchar' })
+  nnnname: string;
+  @Column({ nullable: true })
+  myname: string;
   @Column({ length: 50, type: 'varchar' })
   email: string;
+  @Column({ nullable: true })
+  myemailisababababba: string;
+
+  @Column({ nullable: true })
+  myemailishhh: string;
+
+  @Column({ nullable: true })
+  hhhhhhhemememem: string;
+
+  @Column({ nullable: true })
+  bbbbbbbbbbbbbbbbbbbbbb: string;
 
   @OneToMany(() => Product, (product) => product.user)
   products: Product[];
