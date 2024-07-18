@@ -16,4 +16,4 @@ import { TasksModule } from './modules/tasks/tasks.module';
     TasksModule,
   ],
 })
-export class CoreModule {}
+export class CoreModule { }
