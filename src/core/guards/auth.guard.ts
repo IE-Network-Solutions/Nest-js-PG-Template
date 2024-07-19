@@ -7,7 +7,8 @@ export class AuthGuard implements CanActivate {
 
     const token = request.headers.authorization;
     if (!token) {
-      return false;
+      return;
+      false;
     }
 
     try {

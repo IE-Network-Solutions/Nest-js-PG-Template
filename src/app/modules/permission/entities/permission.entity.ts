@@ -5,8 +5,7 @@ import { BaseModel } from '../../../../database/base.model';
 @Entity()
 export class Permission extends BaseModel {
   @Column({ unique: true, nullable: false })
-  name: string;
-
+  nameeee: string;
   @Column({ unique: true, nullable: false })
   slug: string;
 }
