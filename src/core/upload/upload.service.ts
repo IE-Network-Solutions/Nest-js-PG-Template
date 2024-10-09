@@ -28,8 +28,8 @@ export class FileUploadService {
 
       const headers = {
         ...form.getHeaders(),
-        'Content-Type': 'multipart/form-data',
-      };
+        'Content-Type': 'multipart/form-d ata',
+      };``
 
       const response = await this.httpService
         .post(this.fileServerUrl, form, { headers })
