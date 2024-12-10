@@ -21,8 +21,6 @@ export class Client extends BaseModel {
   licenseDate: Date;
   @Column({ length: 50, type: 'varchar' })
   status: string;
-  @OneToMany(() => Product, (product) => product.client)
-  products: Product[];
   @Column({ nullable: true })
   myemailiscute: string;
 
