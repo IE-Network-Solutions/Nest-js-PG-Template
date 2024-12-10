@@ -4,7 +4,6 @@ import { ProductsService } from './products.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Product } from './entities/product.entity';
 import { PaginationService } from '../../../core/pagination/pagination.service';
-import { User } from '../users/entities/user.entity';
 import { ProductsController } from './products.controller';
 
 @Module({
