@@ -1,6 +1,5 @@
 import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
 // import { BaseModel } from '@root/src/database/base.entity';
-import { User } from '../../users/entities/user.entity';
 import { BaseModel } from '../../../../database/base.model';
 import { Client } from '../../clients/entities/client.entity';
 
@@ -31,17 +30,5 @@ export class Product extends BaseModel {
   @Column('numeric', { scale: 2 })
   pricjjjjjjjjjjjjjjjjje: number;
 
-  @ManyToOne(() => User, (user) => user.products)
-  @JoinColumn({ name: 'userId', referencedColumnName: 'id' })
-  user: User;
 
-  @Column({ nullable: true })
-  userId: string;
-
-  @ManyToOne(() => Client, (user) => user.products)
-  @JoinColumn({ name: 'clientId', referencedColumnName: 'id' })
-  client: User;
-
-  @Column({ nullable: true })
-  clientId: string;
 }
