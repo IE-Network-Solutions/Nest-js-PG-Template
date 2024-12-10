@@ -7,7 +7,7 @@ import { PaginationService } from '../../../core/pagination/pagination.service';
 import { ProductsController } from './products.controller';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Product, User])],
+  imports: [TypeOrmModule.forFeature([Product])],
   controllers: [ProductsController],
   providers: [ProductsService, PaginationService],
 })
