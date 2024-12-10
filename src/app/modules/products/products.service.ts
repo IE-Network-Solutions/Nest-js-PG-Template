@@ -21,8 +21,7 @@ export class ProductsService {
   async findAll(options: IPaginationOptions): Promise<Pagination<Product>> {
     const queryBuilder = this.productsRepository
       .createQueryBuilder('product')
-      .leftJoin('product.user', 'user')
-      .select(['product', 'user']);
+      .select(['product']);
 
     return this.paginationService.paginate<Product>(
       queryBuilder,
