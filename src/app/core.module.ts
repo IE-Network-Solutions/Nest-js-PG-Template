@@ -1,11 +1,17 @@
 import { Global, Module } from '@nestjs/common';
-import { ProductsModule } from './modules/products/products.module';
-import { ClientsModule } from './modules/clients/clients.module';
+import { ChannelsModule } from './modules/channels/channels.module';
+import { SpaceMembersModule } from './modules/space-members/space-members.module';
+import { SpacesModule } from './modules/spaces/spaces.module';
+import { TeamMembersModule } from './modules/team-members/team-members.module';
+import { TeamsModule } from './modules/teams/teams.module';
 @Global()
 @Module({
   imports: [
-    ProductsModule,
-    ClientsModule,
+    TeamsModule,
+    TeamMembersModule,
+    SpacesModule,
+    ChannelsModule,
+    SpaceMembersModule,
   ],
 })
 export class CoreModule { }

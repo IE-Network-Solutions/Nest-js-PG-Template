@@ -1,0 +1,32 @@
+---
+description: Enforce API unit tests and service-to-service boundaries
+alwaysApply: true
+---
+
+# API Testing and Service Boundaries
+
+When creating or updating an API endpoint in this project:
+
+- Add or update **controller unit tests** for the endpoint behavior.
+- Add or update **service unit tests** for the business logic used by the endpoint.
+- Do not consider API work complete unless both test layers are present.
+
+## Service Dependency Rule
+
+- In a service, do **not** call another domain's entity or repository directly.
+- If logic/data from another module is needed, inject and call the other module's **service**.
+- Keep each module boundary explicit through service-to-service communication.
+
+## NestJS Pattern
+
+```ts
+// Good: service depends on another service
+constructor(private readonly usersService: UsersService) {}
+```
+
+```ts
+// Avoid: service reaches into another module's repository/entity directly
+constructor(
+  @InjectRepository(UserEntity) private readonly usersRepo: Repository<UserEntity>,
+) {}
+```
