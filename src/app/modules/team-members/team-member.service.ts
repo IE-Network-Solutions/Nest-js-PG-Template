@@ -14,7 +14,10 @@ export class TeamMemberService {
     private readonly teamService: TeamService,
   ) {}
 
-  async create(dto: CreateTeamMemberDto, tenantId: string): Promise<TeamMember> {
+  async create(
+    dto: CreateTeamMemberDto,
+    tenantId: string,
+  ): Promise<TeamMember> {
     await this.teamService.findOne(dto.teamId, tenantId);
     const joinedAt = dto.joinedAt ? new Date(dto.joinedAt) : new Date();
     const member = this.teamMemberRepository.create({
@@ -47,7 +50,11 @@ export class TeamMemberService {
     return member;
   }
 
-  async update(id: string, dto: UpdateTeamMemberDto, tenantId?: string): Promise<TeamMember> {
+  async update(
+    id: string,
+    dto: UpdateTeamMemberDto,
+    tenantId?: string,
+  ): Promise<TeamMember> {
     const member = await this.findOne(id, tenantId);
     if (dto.role !== undefined) {
       member.role = dto.role;

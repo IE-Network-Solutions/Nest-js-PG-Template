@@ -40,7 +40,11 @@ export class TeamService {
     return team;
   }
 
-  async update(id: string, dto: UpdateTeamDto, tenantId?: string): Promise<Team> {
+  async update(
+    id: string,
+    dto: UpdateTeamDto,
+    tenantId?: string,
+  ): Promise<Team> {
     const team = await this.findOne(id, tenantId);
     if (dto.name !== undefined) {
       team.name = dto.name;

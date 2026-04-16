@@ -6,7 +6,10 @@ import { Space } from './space.entity';
 describe('SpaceController', () => {
   let controller: SpaceController;
   let spaceService: jest.Mocked<
-    Pick<SpaceService, 'create' | 'findAllByTenant' | 'findOne' | 'update' | 'remove'>
+    Pick<
+      SpaceService,
+      'create' | 'findAllByTenant' | 'findOne' | 'update' | 'remove'
+    >
   >;
 
   beforeEach(async () => {
@@ -35,7 +38,11 @@ describe('SpaceController', () => {
       createdBy: '22222222-2222-2222-2222-222222222222',
     };
     const tenantId = '11111111-1111-1111-1111-111111111111';
-    const space = { id: '33333333-3333-3333-3333-333333333333', tenantId, ...dto } as Space;
+    const space = {
+      id: '33333333-3333-3333-3333-333333333333',
+      tenantId,
+      ...dto,
+    } as Space;
     spaceService.create.mockResolvedValue(space);
 
     const result = await controller.create(dto, tenantId);

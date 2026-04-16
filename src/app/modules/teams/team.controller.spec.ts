@@ -5,7 +5,12 @@ import { Team } from './team.entity';
 
 describe('TeamController', () => {
   let controller: TeamController;
-  let teamService: jest.Mocked<Pick<TeamService, 'create' | 'findAllByTenant' | 'findOne' | 'update' | 'remove'>>;
+  let teamService: jest.Mocked<
+    Pick<
+      TeamService,
+      'create' | 'findAllByTenant' | 'findOne' | 'update' | 'remove'
+    >
+  >;
 
   beforeEach(async () => {
     const mockTeamService = {
@@ -31,7 +36,11 @@ describe('TeamController', () => {
       createdBy: '22222222-2222-2222-2222-222222222222',
     };
     const tenantId = '11111111-1111-1111-1111-111111111111';
-    const team = { id: '33333333-3333-3333-3333-333333333333', tenantId, ...dto } as Team;
+    const team = {
+      id: '33333333-3333-3333-3333-333333333333',
+      tenantId,
+      ...dto,
+    } as Team;
     teamService.create.mockResolvedValue(team);
 
     const result = await controller.create(dto, tenantId);

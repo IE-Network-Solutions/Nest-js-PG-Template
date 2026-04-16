@@ -1,4 +1,9 @@
-import { Inject, Injectable, NotFoundException, forwardRef } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  NotFoundException,
+  forwardRef,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { SpaceService } from '../spaces/space.service';
@@ -15,7 +20,10 @@ export class SpaceMemberService {
     private readonly spaceService: SpaceService,
   ) {}
 
-  async create(dto: CreateSpaceMemberDto, tenantId: string): Promise<SpaceMember> {
+  async create(
+    dto: CreateSpaceMemberDto,
+    tenantId: string,
+  ): Promise<SpaceMember> {
     await this.spaceService.findOne(dto.spaceId, tenantId);
     const joinedAt = dto.joinedAt ? new Date(dto.joinedAt) : new Date();
     const member = this.spaceMemberRepository.create({
@@ -28,7 +36,10 @@ export class SpaceMemberService {
     return this.spaceMemberRepository.save(member);
   }
 
-  async findAllBySpace(tenantId: string, spaceId: string): Promise<SpaceMember[]> {
+  async findAllBySpace(
+    tenantId: string,
+    spaceId: string,
+  ): Promise<SpaceMember[]> {
     await this.spaceService.findOne(spaceId, tenantId);
     return this.spaceMemberRepository.find({
       where: { tenantId, spaceId },
@@ -48,7 +59,11 @@ export class SpaceMemberService {
     return member;
   }
 
-  async update(id: string, dto: UpdateSpaceMemberDto, tenantId?: string): Promise<SpaceMember> {
+  async update(
+    id: string,
+    dto: UpdateSpaceMemberDto,
+    tenantId?: string,
+  ): Promise<SpaceMember> {
     const member = await this.findOne(id, tenantId);
     if (dto.role !== undefined) {
       member.role = dto.role;

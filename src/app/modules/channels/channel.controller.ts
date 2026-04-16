@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -15,7 +16,6 @@ import {
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CreateChannelDto } from './dto/create-channel.dto';
 import { ListChannelsQueryDto } from './dto/list-channels-query.dto';
-import { TenantScopedQueryDto } from './dto/tenant-scoped-query.dto';
 import { UpdateChannelDto } from './dto/update-channel.dto';
 import { Channel } from './channel.entity';
 import { ChannelService } from './channel.service';
@@ -31,7 +31,10 @@ export class ChannelController {
     @Body() dto: CreateChannelDto,
     @Headers('tenantId') tenantId?: string,
   ): Promise<Channel> {
-    return this.channelService.create(dto, tenantId!);
+    if (!tenantId) {
+      throw new BadRequestException('tenantId header is required');
+    }
+    return this.channelService.create(dto, tenantId);
   }
 
   @Get()
@@ -40,14 +43,16 @@ export class ChannelController {
     @Query() query: ListChannelsQueryDto,
     @Headers('tenantId') tenantId?: string,
   ): Promise<Channel[]> {
-    return this.channelService.findAllBySpace(tenantId!, query.spaceId);
+    if (!tenantId) {
+      throw new BadRequestException('tenantId header is required');
+    }
+    return this.channelService.findAllBySpace(tenantId, query.spaceId);
   }
 
   @Get(':id')
   @ApiOperation({ summary: 'Get a channel by id' })
   findOne(
     @Param('id', ParseUUIDPipe) id: string,
-    @Query() _query: TenantScopedQueryDto,
     @Headers('tenantId') tenantId?: string,
   ): Promise<Channel> {
     return this.channelService.findOne(id, tenantId);
@@ -58,7 +63,6 @@ export class ChannelController {
   update(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateChannelDto,
-    @Query() _query: TenantScopedQueryDto,
     @Headers('tenantId') tenantId?: string,
   ): Promise<Channel> {
     return this.channelService.update(id, dto, tenantId);

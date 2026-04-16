@@ -6,7 +6,10 @@ import { Channel } from './channel.entity';
 describe('ChannelController', () => {
   let controller: ChannelController;
   let channelService: jest.Mocked<
-    Pick<ChannelService, 'create' | 'findAllBySpace' | 'findOne' | 'update' | 'remove'>
+    Pick<
+      ChannelService,
+      'create' | 'findAllBySpace' | 'findOne' | 'update' | 'remove'
+    >
   >;
 
   beforeEach(async () => {
@@ -37,7 +40,11 @@ describe('ChannelController', () => {
       createdBy: '33333333-3333-3333-3333-333333333333',
     };
     const tenantId = '11111111-1111-1111-1111-111111111111';
-    const channel = { id: '44444444-4444-4444-4444-444444444444', tenantId, ...dto } as Channel;
+    const channel = {
+      id: '44444444-4444-4444-4444-444444444444',
+      tenantId,
+      ...dto,
+    } as Channel;
     channelService.create.mockResolvedValue(channel);
 
     const result = await controller.create(dto, tenantId);
@@ -49,12 +56,17 @@ describe('ChannelController', () => {
   it('findAll should delegate to ChannelService.findAllBySpace', async () => {
     const tenantId = '11111111-1111-1111-1111-111111111111';
     const spaceId = '22222222-2222-2222-2222-222222222222';
-    const channels = [{ id: '44444444-4444-4444-4444-444444444444' } as Channel];
+    const channels = [
+      { id: '44444444-4444-4444-4444-444444444444' } as Channel,
+    ];
     channelService.findAllBySpace.mockResolvedValue(channels);
 
     const result = await controller.findAll({ spaceId }, tenantId);
 
-    expect(channelService.findAllBySpace).toHaveBeenCalledWith(tenantId, spaceId);
+    expect(channelService.findAllBySpace).toHaveBeenCalledWith(
+      tenantId,
+      spaceId,
+    );
     expect(result).toBe(channels);
   });
 
@@ -72,7 +84,10 @@ describe('ChannelController', () => {
 
   it('update should delegate to ChannelService.update', async () => {
     const id = '44444444-4444-4444-4444-444444444444';
-    const dto = { layout: 'posts' as const, updatedBy: '55555555-5555-5555-5555-555555555555' };
+    const dto = {
+      layout: 'posts' as const,
+      updatedBy: '55555555-5555-5555-5555-555555555555',
+    };
     const channel = { id, layout: 'posts' } as Channel;
     channelService.update.mockResolvedValue(channel);
 
@@ -91,6 +106,10 @@ describe('ChannelController', () => {
     const tenantId = '11111111-1111-1111-1111-111111111111';
     await controller.remove(id, query, tenantId);
 
-    expect(channelService.remove).toHaveBeenCalledWith(id, tenantId, query.deletedBy);
+    expect(channelService.remove).toHaveBeenCalledWith(
+      id,
+      tenantId,
+      query.deletedBy,
+    );
   });
 });

@@ -6,7 +6,10 @@ import { SpaceMemberController } from './space-member.controller';
 import { SpaceMemberService } from './space-member.service';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([SpaceMember]), forwardRef(() => SpacesModule)],
+  imports: [
+    TypeOrmModule.forFeature([SpaceMember]),
+    forwardRef(() => SpacesModule),
+  ],
   controllers: [SpaceMemberController],
   providers: [SpaceMemberService],
   exports: [SpaceMemberService],

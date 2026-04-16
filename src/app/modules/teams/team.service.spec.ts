@@ -41,7 +41,11 @@ describe('TeamService', () => {
     };
     const tenantId = '11111111-1111-1111-1111-111111111111';
     const entity = { tenantId, ...dto } as Team;
-    const saved = { id: '33333333-3333-3333-3333-333333333333', tenantId, ...dto } as Team;
+    const saved = {
+      id: '33333333-3333-3333-3333-333333333333',
+      tenantId,
+      ...dto,
+    } as Team;
     repository.create.mockReturnValue(entity);
     repository.save.mockResolvedValue(saved);
 
@@ -73,16 +77,19 @@ describe('TeamService', () => {
   it('findOne should throw when missing', async () => {
     repository.findOne.mockResolvedValue(null);
 
-    await expect(service.findOne('33333333-3333-3333-3333-333333333333')).rejects.toThrow(
-      NotFoundException,
-    );
+    await expect(
+      service.findOne('33333333-3333-3333-3333-333333333333'),
+    ).rejects.toThrow(NotFoundException);
   });
 
   it('findOne should return team when present', async () => {
     const team = { id: '33333333-3333-3333-3333-333333333333' } as Team;
     repository.findOne.mockResolvedValue(team);
 
-    const result = await service.findOne(team.id, '11111111-1111-1111-1111-111111111111');
+    const result = await service.findOne(
+      team.id,
+      '11111111-1111-1111-1111-111111111111',
+    );
 
     expect(repository.findOne).toHaveBeenCalledWith({
       where: { id: team.id, tenantId: '11111111-1111-1111-1111-111111111111' },

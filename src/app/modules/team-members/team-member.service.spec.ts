@@ -10,7 +10,10 @@ import { TeamMember } from './team-member.entity';
 describe('TeamMemberService', () => {
   let service: TeamMemberService;
   let repository: jest.Mocked<
-    Pick<Repository<TeamMember>, 'create' | 'save' | 'find' | 'findOne' | 'softRemove'>
+    Pick<
+      Repository<TeamMember>,
+      'create' | 'save' | 'find' | 'findOne' | 'softRemove'
+    >
   >;
   let teamService: jest.Mocked<Pick<TeamService, 'findOne'>>;
 
@@ -53,12 +56,18 @@ describe('TeamMemberService', () => {
       role: dto.role,
       joinedAt: new Date('2020-01-01'),
     } as TeamMember;
-    const saved = { id: '44444444-4444-4444-4444-444444444444', ...entity } as TeamMember;
+    const saved = {
+      id: '44444444-4444-4444-4444-444444444444',
+      ...entity,
+    } as TeamMember;
     teamService.findOne.mockResolvedValue({ id: dto.teamId } as Team);
     repository.create.mockReturnValue(entity);
     repository.save.mockResolvedValue(saved);
 
-    const result = await service.create({ ...dto, joinedAt: '2020-01-01T00:00:00.000Z' }, tenantId);
+    const result = await service.create(
+      { ...dto, joinedAt: '2020-01-01T00:00:00.000Z' },
+      tenantId,
+    );
 
     expect(teamService.findOne).toHaveBeenCalledWith(dto.teamId, tenantId);
     expect(repository.create).toHaveBeenCalledWith(
@@ -77,7 +86,9 @@ describe('TeamMemberService', () => {
   it('findAllByTeam should load members after team check', async () => {
     const tenantId = '11111111-1111-1111-1111-111111111111';
     const teamId = '22222222-2222-2222-2222-222222222222';
-    const members = [{ id: '44444444-4444-4444-4444-444444444444' } as TeamMember];
+    const members = [
+      { id: '44444444-4444-4444-4444-444444444444' } as TeamMember,
+    ];
     teamService.findOne.mockResolvedValue({ id: teamId } as Team);
     repository.find.mockResolvedValue(members);
 
@@ -94,9 +105,9 @@ describe('TeamMemberService', () => {
   it('findOne should throw when missing', async () => {
     repository.findOne.mockResolvedValue(null);
 
-    await expect(service.findOne('44444444-4444-4444-4444-444444444444')).rejects.toThrow(
-      NotFoundException,
-    );
+    await expect(
+      service.findOne('44444444-4444-4444-4444-444444444444'),
+    ).rejects.toThrow(NotFoundException);
   });
 
   it('update should apply changes', async () => {
@@ -112,7 +123,10 @@ describe('TeamMemberService', () => {
     repository.findOne.mockResolvedValue(existing);
     repository.save.mockImplementation(async (m: TeamMember) => m);
 
-    const result = await service.update(id, { role: 'admin', joinedAt: '2021-06-15T00:00:00.000Z' });
+    const result = await service.update(id, {
+      role: 'admin',
+      joinedAt: '2021-06-15T00:00:00.000Z',
+    });
 
     expect(result.role).toEqual('admin');
     expect(result.joinedAt).toEqual(new Date('2021-06-15T00:00:00.000Z'));

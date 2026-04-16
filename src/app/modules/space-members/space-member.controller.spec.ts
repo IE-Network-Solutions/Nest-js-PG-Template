@@ -37,7 +37,11 @@ describe('SpaceMemberController', () => {
       role: 'member',
     };
     const tenantId = '11111111-1111-1111-1111-111111111111';
-    const member = { id: '44444444-4444-4444-4444-444444444444', tenantId, ...dto } as SpaceMember;
+    const member = {
+      id: '44444444-4444-4444-4444-444444444444',
+      tenantId,
+      ...dto,
+    } as SpaceMember;
     spaceMemberService.create.mockResolvedValue(member);
 
     const result = await controller.create(dto, tenantId);
@@ -49,12 +53,17 @@ describe('SpaceMemberController', () => {
   it('findAll should delegate to SpaceMemberService.findAllBySpace', async () => {
     const tenantId = '11111111-1111-1111-1111-111111111111';
     const spaceId = '22222222-2222-2222-2222-222222222222';
-    const members = [{ id: '44444444-4444-4444-4444-444444444444' } as SpaceMember];
+    const members = [
+      { id: '44444444-4444-4444-4444-444444444444' } as SpaceMember,
+    ];
     spaceMemberService.findAllBySpace.mockResolvedValue(members);
 
     const result = await controller.findAll({ spaceId }, tenantId);
 
-    expect(spaceMemberService.findAllBySpace).toHaveBeenCalledWith(tenantId, spaceId);
+    expect(spaceMemberService.findAllBySpace).toHaveBeenCalledWith(
+      tenantId,
+      spaceId,
+    );
     expect(result).toBe(members);
   });
 

@@ -37,7 +37,11 @@ describe('TeamMemberController', () => {
       role: 'member',
     };
     const tenantId = '11111111-1111-1111-1111-111111111111';
-    const member = { id: '44444444-4444-4444-4444-444444444444', tenantId, ...dto } as TeamMember;
+    const member = {
+      id: '44444444-4444-4444-4444-444444444444',
+      tenantId,
+      ...dto,
+    } as TeamMember;
     teamMemberService.create.mockResolvedValue(member);
 
     const result = await controller.create(dto, tenantId);
@@ -49,12 +53,17 @@ describe('TeamMemberController', () => {
   it('findAll should delegate to TeamMemberService.findAllByTeam', async () => {
     const tenantId = '11111111-1111-1111-1111-111111111111';
     const teamId = '22222222-2222-2222-2222-222222222222';
-    const members = [{ id: '44444444-4444-4444-4444-444444444444' } as TeamMember];
+    const members = [
+      { id: '44444444-4444-4444-4444-444444444444' } as TeamMember,
+    ];
     teamMemberService.findAllByTeam.mockResolvedValue(members);
 
     const result = await controller.findAll({ teamId }, tenantId);
 
-    expect(teamMemberService.findAllByTeam).toHaveBeenCalledWith(tenantId, teamId);
+    expect(teamMemberService.findAllByTeam).toHaveBeenCalledWith(
+      tenantId,
+      teamId,
+    );
     expect(result).toBe(members);
   });
 

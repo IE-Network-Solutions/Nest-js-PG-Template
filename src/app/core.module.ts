@@ -14,4 +14,4 @@ import { TeamsModule } from './modules/teams/teams.module';
     SpaceMembersModule,
   ],
 })
-export class CoreModule { }
+export class CoreModule {}
