@@ -3,13 +3,11 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 // import { AppConfigModule } from '@config/app.config.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { APP_GUARD } from '@nestjs/core';
+import { HealthModule } from '@app/modules/health/health.module';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { SharedModule } from '../core/shared.module';
 import { CoreModule } from './core.module';
 import { AppConfigModule } from '../config/app.config.module';
-import { InfrastructureModule } from '../infrastructure/infrastructure.module';
-import { TenantGuard } from '../core/guards/tenant.guard';
 
 /** This is a TypeScript module that imports various modules and sets up a TypeORM connection using
 configuration values obtained from a ConfigService. */
@@ -18,8 +16,6 @@ configuration values obtained from a ConfigService. */
     AppConfigModule,
     CoreModule,
     SharedModule,
-    InfrastructureModule,
-
     ThrottlerModule.forRoot({
       ttl: 60, // The time-to-live for each request count record (in seconds)
       limit: 10, // The maximum number of requests allowed in the given time period
@@ -38,12 +34,8 @@ configuration values obtained from a ConfigService. */
       }),
       inject: [ConfigService],
     }),
-  ],
-  providers: [
-    {
-      provide: APP_GUARD,
-      useClass: TenantGuard,
-    },
+
+    HealthModule,
   ],
 })
 export class AppModule {}

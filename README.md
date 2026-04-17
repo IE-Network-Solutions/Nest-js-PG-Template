@@ -50,43 +50,6 @@ docker-compose up --build
 docker-compose down
 ```
 
-## Infrastructure stack
-
-This project is configured with:
-
-- Socket.IO (Nest WebSocket gateway)
-- PostgreSQL
-- Redis
-- Elasticsearch
-
-When using Docker Compose, all four services are started automatically.
-
-### Default service ports
-
-- App API: `3000`
-- PostgreSQL: `5432`
-- Redis: `6379`
-- Elasticsearch: `9200`
-
-### Environment setup
-
-Copy `.env.example` to `.env` and update values if needed:
-
-```bash
-cp .env.example .env
-```
-
-### Socket.IO quick check
-
-The app exposes a basic Socket.IO gateway. Emit `ping` and you will receive `pong`.
-
-- Event in: `ping`
-- Event out: `pong`
-
-The health endpoint also checks DB, Redis, and Elasticsearch availability:
-
-- `GET /api/v1/health`
-
 ## Test
 
 ```bash

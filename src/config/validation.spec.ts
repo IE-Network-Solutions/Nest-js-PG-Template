@@ -16,10 +16,6 @@ describe('validationSchema', () => {
       DB_PASSWORD: 'password',
       DB_TYPE: 'postgres',
       DB_SYNCHRONIZE_ENTITIES: false,
-      REDIS_HOST: 'localhost',
-      REDIS_PORT: 6379,
-      REDIS_DB: 0,
-      ELASTICSEARCH_NODE: 'http://localhost:9200',
     };
 
     const result = validationSchema.validate(validConfig);

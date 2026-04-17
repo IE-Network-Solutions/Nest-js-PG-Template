@@ -21,17 +21,4 @@ export const configuration = () => ({
     type: process.env.DB_TYPE,
     synchronize: Boolean(process.env.DB_SYNCHRONIZE_ENTITIES),
   },
-
-  redis: {
-    host: process.env.REDIS_HOST,
-    port: parseInt(process.env.REDIS_PORT, 10) || 6379,
-    password: process.env.REDIS_PASSWORD || undefined,
-    db: parseInt(process.env.REDIS_DB, 10) || 0,
-  },
-
-  elasticsearch: {
-    node: process.env.ELASTICSEARCH_NODE,
-    username: process.env.ELASTICSEARCH_USERNAME || undefined,
-    password: process.env.ELASTICSEARCH_PASSWORD || undefined,
-  },
 });

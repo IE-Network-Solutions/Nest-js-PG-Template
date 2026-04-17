@@ -22,11 +22,4 @@ export const validationSchema = Joi.object({
   DB_PASSWORD: Joi.string().required(),
   DB_TYPE: Joi.string().required().valid('postgres', 'mysql'),
   DB_SYNCHRONIZE_ENTITIES: Joi.boolean().required(),
-  REDIS_HOST: Joi.string().required(),
-  REDIS_PORT: Joi.number().default(6379),
-  REDIS_PASSWORD: Joi.string().allow('').optional(),
-  REDIS_DB: Joi.number().default(0),
-  ELASTICSEARCH_NODE: Joi.string().uri().required(),
-  ELASTICSEARCH_USERNAME: Joi.string().allow('').optional(),
-  ELASTICSEARCH_PASSWORD: Joi.string().allow('').optional(),
 });
