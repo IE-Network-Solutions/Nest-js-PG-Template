@@ -9,7 +9,10 @@ import { Space } from './space.entity';
 describe('SpaceService', () => {
   let service: SpaceService;
   let repository: jest.Mocked<
-    Pick<Repository<Space>, 'create' | 'save' | 'find' | 'findOne' | 'softRemove'>
+    Pick<
+      Repository<Space>,
+      'create' | 'save' | 'find' | 'findOne' | 'softRemove'
+    >
   >;
   let spaceMemberService: { create: jest.Mock };
 
@@ -44,7 +47,11 @@ describe('SpaceService', () => {
     };
     const tenantId = '11111111-1111-1111-1111-111111111111';
     const entity = { tenantId, ...dto } as Space;
-    const saved = { id: '33333333-3333-3333-3333-333333333333', tenantId, ...dto } as Space;
+    const saved = {
+      id: '33333333-3333-3333-3333-333333333333',
+      tenantId,
+      ...dto,
+    } as Space;
     repository.create.mockReturnValue(entity);
     repository.save.mockResolvedValue(saved);
 
@@ -71,7 +78,11 @@ describe('SpaceService', () => {
     };
     const tenantId = '11111111-1111-1111-1111-111111111111';
     const entity = { tenantId, ...dto } as Space;
-    const saved = { id: '33333333-3333-3333-3333-333333333333', tenantId, ...dto } as Space;
+    const saved = {
+      id: '33333333-3333-3333-3333-333333333333',
+      tenantId,
+      ...dto,
+    } as Space;
     repository.create.mockReturnValue(entity);
     repository.save.mockResolvedValue(saved);
     spaceMemberService.create.mockResolvedValue({} as never);
@@ -100,8 +111,18 @@ describe('SpaceService', () => {
       memberIds: [extraId, extraId],
     };
     const tenantId = '11111111-1111-4111-8111-111111111111';
-    const entity = { tenantId, name: dto.name, type: dto.type, color: dto.color, createdBy: dto.createdBy } as Space;
-    const saved = { id: '33333333-3333-4333-8333-333333333333', tenantId, ...entity } as Space;
+    const entity = {
+      tenantId,
+      name: dto.name,
+      type: dto.type,
+      color: dto.color,
+      createdBy: dto.createdBy,
+    } as Space;
+    const saved = {
+      id: '33333333-3333-4333-8333-333333333333',
+      tenantId,
+      ...entity,
+    } as Space;
     repository.create.mockReturnValue(entity);
     repository.save.mockResolvedValue(saved);
     spaceMemberService.create.mockResolvedValue({} as never);
@@ -139,9 +160,9 @@ describe('SpaceService', () => {
   it('findOne should throw when missing', async () => {
     repository.findOne.mockResolvedValue(null);
 
-    await expect(service.findOne('33333333-3333-3333-3333-333333333333')).rejects.toThrow(
-      NotFoundException,
-    );
+    await expect(
+      service.findOne('33333333-3333-3333-3333-333333333333'),
+    ).rejects.toThrow(NotFoundException);
 
     expect(repository.findOne).toHaveBeenCalledWith({
       where: { id: '33333333-3333-3333-3333-333333333333' },

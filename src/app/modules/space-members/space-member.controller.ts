@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -15,7 +16,6 @@ import {
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CreateSpaceMemberDto } from './dto/create-space-member.dto';
 import { ListSpaceMembersQueryDto } from './dto/list-space-members-query.dto';
-import { TenantScopedQueryDto } from './dto/tenant-scoped-query.dto';
 import { UpdateSpaceMemberDto } from './dto/update-space-member.dto';
 import { SpaceMember } from './space-member.entity';
 import { SpaceMemberService } from './space-member.service';
@@ -27,21 +27,32 @@ export class SpaceMemberController {
 
   @Post()
   @ApiOperation({ summary: 'Add a member to a space' })
-  create(@Body() dto: CreateSpaceMemberDto, @Headers('tenantId') tenantId?: string): Promise<SpaceMember> {
-    return this.spaceMemberService.create(dto, tenantId!);
+  create(
+    @Body() dto: CreateSpaceMemberDto,
+    @Headers('tenantId') tenantId?: string,
+  ): Promise<SpaceMember> {
+    if (!tenantId) {
+      throw new BadRequestException('tenantId header is required');
+    }
+    return this.spaceMemberService.create(dto, tenantId);
   }
 
   @Get()
   @ApiOperation({ summary: 'List members of a space within a tenant' })
-  findAll(@Query() query: ListSpaceMembersQueryDto, @Headers('tenantId') tenantId?: string): Promise<SpaceMember[]> {
-    return this.spaceMemberService.findAllBySpace(tenantId!, query.spaceId);
+  findAll(
+    @Query() query: ListSpaceMembersQueryDto,
+    @Headers('tenantId') tenantId?: string,
+  ): Promise<SpaceMember[]> {
+    if (!tenantId) {
+      throw new BadRequestException('tenantId header is required');
+    }
+    return this.spaceMemberService.findAllBySpace(tenantId, query.spaceId);
   }
 
   @Get(':id')
   @ApiOperation({ summary: 'Get a space member by id' })
   findOne(
     @Param('id', ParseUUIDPipe) id: string,
-    @Query() _query: TenantScopedQueryDto,
     @Headers('tenantId') tenantId?: string,
   ): Promise<SpaceMember> {
     return this.spaceMemberService.findOne(id, tenantId);
@@ -52,7 +63,6 @@ export class SpaceMemberController {
   update(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateSpaceMemberDto,
-    @Query() _query: TenantScopedQueryDto,
     @Headers('tenantId') tenantId?: string,
   ): Promise<SpaceMember> {
     return this.spaceMemberService.update(id, dto, tenantId);
@@ -63,7 +73,6 @@ export class SpaceMemberController {
   @ApiOperation({ summary: 'Soft-delete a space member' })
   remove(
     @Param('id', ParseUUIDPipe) id: string,
-    @Query() _query: TenantScopedQueryDto,
     @Headers('tenantId') tenantId?: string,
   ): Promise<void> {
     return this.spaceMemberService.remove(id, tenantId);

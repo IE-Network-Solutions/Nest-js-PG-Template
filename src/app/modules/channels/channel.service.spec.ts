@@ -10,7 +10,10 @@ import { Channel } from './channel.entity';
 describe('ChannelService', () => {
   let service: ChannelService;
   let repository: jest.Mocked<
-    Pick<Repository<Channel>, 'create' | 'save' | 'find' | 'findOne' | 'softRemove'>
+    Pick<
+      Repository<Channel>,
+      'create' | 'save' | 'find' | 'findOne' | 'softRemove'
+    >
   >;
   let spaceService: jest.Mocked<Pick<SpaceService, 'findOne'>>;
 
@@ -50,7 +53,11 @@ describe('ChannelService', () => {
     };
     const tenantId = '11111111-1111-1111-1111-111111111111';
     const entity = { tenantId, ...dto } as Channel;
-    const saved = { id: '44444444-4444-4444-4444-444444444444', tenantId, ...dto } as Channel;
+    const saved = {
+      id: '44444444-4444-4444-4444-444444444444',
+      tenantId,
+      ...dto,
+    } as Channel;
     spaceService.findOne.mockResolvedValue({ id: dto.spaceId } as Space);
     repository.create.mockReturnValue(entity);
     repository.save.mockResolvedValue(saved);
@@ -74,7 +81,9 @@ describe('ChannelService', () => {
   it('findAllBySpace should load channels after space check', async () => {
     const tenantId = '11111111-1111-1111-1111-111111111111';
     const spaceId = '22222222-2222-2222-2222-222222222222';
-    const channels = [{ id: '44444444-4444-4444-4444-444444444444' } as Channel];
+    const channels = [
+      { id: '44444444-4444-4444-4444-444444444444' } as Channel,
+    ];
     spaceService.findOne.mockResolvedValue({ id: spaceId } as Space);
     repository.find.mockResolvedValue(channels);
 
@@ -91,9 +100,9 @@ describe('ChannelService', () => {
   it('findOne should throw when missing', async () => {
     repository.findOne.mockResolvedValue(null);
 
-    await expect(service.findOne('44444444-4444-4444-4444-444444444444')).rejects.toThrow(
-      NotFoundException,
-    );
+    await expect(
+      service.findOne('44444444-4444-4444-4444-444444444444'),
+    ).rejects.toThrow(NotFoundException);
   });
 
   it('update should apply changes', async () => {

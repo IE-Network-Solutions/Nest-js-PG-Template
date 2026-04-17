@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -10,12 +11,9 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
-  Query,
 } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CreateTeamDto } from './dto/create-team.dto';
-import { ListTeamsQueryDto } from './dto/list-teams-query.dto';
-import { TenantScopedQueryDto } from './dto/tenant-scoped-query.dto';
 import { UpdateTeamDto } from './dto/update-team.dto';
 import { TeamService } from './team.service';
 import { Team } from './team.entity';
@@ -27,21 +25,29 @@ export class TeamController {
 
   @Post()
   @ApiOperation({ summary: 'Create a team' })
-  create(@Body() dto: CreateTeamDto, @Headers('tenantId') tenantId?: string): Promise<Team> {
-    return this.teamService.create(dto, tenantId!);
+  create(
+    @Body() dto: CreateTeamDto,
+    @Headers('tenantId') tenantId?: string,
+  ): Promise<Team> {
+    if (!tenantId) {
+      throw new BadRequestException('tenantId header is required');
+    }
+    return this.teamService.create(dto, tenantId);
   }
 
   @Get()
   @ApiOperation({ summary: 'List teams for a tenant' })
-  findAll(@Query() _query: ListTeamsQueryDto, @Headers('tenantId') tenantId?: string): Promise<Team[]> {
-    return this.teamService.findAllByTenant(tenantId!);
+  findAll(@Headers('tenantId') tenantId?: string): Promise<Team[]> {
+    if (!tenantId) {
+      throw new BadRequestException('tenantId header is required');
+    }
+    return this.teamService.findAllByTenant(tenantId);
   }
 
   @Get(':id')
   @ApiOperation({ summary: 'Get a team by id' })
   findOne(
     @Param('id', ParseUUIDPipe) id: string,
-    @Query() _query: TenantScopedQueryDto,
     @Headers('tenantId') tenantId?: string,
   ): Promise<Team> {
     return this.teamService.findOne(id, tenantId);
@@ -52,7 +58,6 @@ export class TeamController {
   update(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateTeamDto,
-    @Query() _query: TenantScopedQueryDto,
     @Headers('tenantId') tenantId?: string,
   ): Promise<Team> {
     return this.teamService.update(id, dto, tenantId);
@@ -63,7 +68,6 @@ export class TeamController {
   @ApiOperation({ summary: 'Soft-delete a team' })
   remove(
     @Param('id', ParseUUIDPipe) id: string,
-    @Query() _query: TenantScopedQueryDto,
     @Headers('tenantId') tenantId?: string,
   ): Promise<void> {
     return this.teamService.remove(id, tenantId);

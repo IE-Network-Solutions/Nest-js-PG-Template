@@ -1,5 +1,14 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsArray, IsIn, IsNotEmpty, IsOptional, IsString, IsUUID, MaxLength, MinLength } from 'class-validator';
+import {
+  IsArray,
+  IsIn,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+  MinLength,
+} from 'class-validator';
 
 export class CreateSpaceDto {
   @ApiProperty({ example: 'Engineering' })
@@ -28,7 +37,8 @@ export class CreateSpaceDto {
   @ApiPropertyOptional({
     type: [String],
     format: 'uuid',
-    description: 'User ids to add as members. For private spaces, applied after the creator is added as owner.',
+    description:
+      'User ids to add as members. For private spaces, applied after the creator is added as owner.',
   })
   @IsOptional()
   @IsArray()

@@ -82,7 +82,11 @@ export class ChannelService {
     return this.channelRepository.save(channel);
   }
 
-  async remove(id: string, tenantId?: string, deletedBy?: string): Promise<void> {
+  async remove(
+    id: string,
+    tenantId?: string,
+    deletedBy?: string,
+  ): Promise<void> {
     const channel = await this.findOne(id, tenantId);
     if (deletedBy) {
       channel.deletedBy = deletedBy;

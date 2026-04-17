@@ -1,4 +1,9 @@
-import { Inject, Injectable, NotFoundException, forwardRef } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  NotFoundException,
+  forwardRef,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { SpaceMemberService } from '../space-members/space-member.service';
@@ -73,7 +78,11 @@ export class SpaceService {
     return space;
   }
 
-  async update(id: string, dto: UpdateSpaceDto, tenantId?: string): Promise<Space> {
+  async update(
+    id: string,
+    dto: UpdateSpaceDto,
+    tenantId?: string,
+  ): Promise<Space> {
     const space = await this.findOne(id, tenantId);
     if (dto.name !== undefined) {
       space.name = dto.name;
