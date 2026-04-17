@@ -8,4 +8,4 @@ import { ClientsModule } from './modules/clients/clients.module';
     ClientsModule,
   ],
 })
-export class CoreModule { }
+export class CoreModule {}
