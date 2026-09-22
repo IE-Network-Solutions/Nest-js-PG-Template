@@ -46,7 +46,7 @@
     "compression": "^1.7.4",
     "cookie-parser": "^1.4.6",
     "express-session": "^1.17.3",
-    "helmet": "^6.1.5",
+    "helmet": "^8.3.0",
     "joi": "^17.9.1",
     "morgan": "^1.10.0",
     "nest": "^0.1.6",
